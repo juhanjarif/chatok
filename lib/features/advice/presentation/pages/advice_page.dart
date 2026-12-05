@@ -155,6 +155,16 @@ class AdvicePage extends ConsumerWidget {
                   onTap: () =>
                       context.push('/advice/${recommendations.first.crop.id}'),
                 ),
+                const SizedBox(height: 12),
+                _ExplainCta(
+                  onTap: () => _showExplanation(
+                    context,
+                    field: selectedField,
+                    reading: reading,
+                    forecast: forecast!,
+                    recommendations: recommendations,
+                  ),
+                ),
                 const SizedBox(height: 20),
                 SectionHeader(title: l10n.rankedCrops),
                 const SizedBox(height: 10),
@@ -174,16 +184,6 @@ class AdvicePage extends ConsumerWidget {
                   message: l10n.uncertaintyBody,
                   tone: StatusTone.caution,
                   icon: Icons.info_outline_rounded,
-                ),
-                const SizedBox(height: 12),
-                _ExplainCta(
-                  onTap: () => _showExplanation(
-                    context,
-                    field: selectedField,
-                    reading: reading,
-                    forecast: forecast!,
-                    recommendations: recommendations,
-                  ),
                 ),
               ] else ...[
                 EmptyState(

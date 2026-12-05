@@ -371,5 +371,20 @@
   "planMultiSeason": "একাধিক মৌসুমের চাষাবাদের পরিকল্পনা",
   "planAdvancedClimate": "আবহাওয়াজনিত ঝুঁকির বিস্তারিত বিশ্লেষণ",
   "planFarmHistory": "গত {months} মাসের খামারের তথ্য",
-  "planFarmReports": "কৃষি প্রতিবেদন ডাউনলোড"
+  "planFarmReports": "কৃষি প্রতিবেদন ডাউনলোড",
+  "explainWhyCrop": "এই ফসল কেন?",
+  "explainNextSteps": "এখন কী করব?",
+  "explainCompareCrops": "ফসল তুলনা করুন",
+  "explainPriorityAlert": "এই জমির সবচেয়ে গুরুত্বপূর্ণ সতর্কতা",
+  "explainNoAlerts": "বর্তমান পূর্বাভাসে এই জমির জন্য কোনো আবহাওয়া সতর্কতা তৈরি হয়নি।",
+  "explainCheckReading": "ফসল বেছে নেওয়ার আগে মাটি পরীক্ষা করে এই নমুনা মানগুলো যাচাই করুন।",
+  "explainNextPlanting": "বীজ বোনার আগে {crop} ফসলের বপনের সময় ({window}) দেখে নিন।",
+  "explainNoComparison": "তুলনা করতে অন্তত দুটি উপযোগী ফসল দরকার। শর্ত বদলালে ফসলের ক্রম কীভাবে বদলায়, তা পরিস্থিতি পরীক্ষায় দেখুন।",
+  "explainEqualScores": "দুটি ফসলের উপযোগিতার স্কোর সমান। বেছে নেওয়ার আগে বপনের সময় ও ঝুঁকি তুলনা করুন।",
+  "explainScoreLead": "বর্তমান অবস্থায় {crop} ফসলের স্কোর {points} বেশি।",
+  "explainScorePoints": "{count} পয়েন্ট",
+  "explainStrengthLabel": "কেন উপযোগী",
+  "explainConcernLabel": "যা খেয়াল রাখবেন",
+  "explainDemoForecast": "এখানে নমুনা পূর্বাভাস দেখানো হয়েছে। ব্যবস্থা নেওয়ার আগে স্থানীয় পূর্বাভাস দেখুন।",
+  "explainDemoWeatherSoil": "এই পূর্বাভাস ও মাটির পরিমাপে নমুনা তথ্য ব্যবহার করা হয়েছে। ব্যবস্থা নেওয়ার আগে নিজের জমি ও স্থানীয় পূর্বাভাস যাচাই করুন।"
 }

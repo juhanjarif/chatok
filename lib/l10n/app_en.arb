@@ -512,5 +512,48 @@
       }
     }
   },
-  "planFarmReports": "Downloadable farm reports"
+  "planFarmReports": "Downloadable farm reports",
+  "explainWhyCrop": "Why this crop?",
+  "explainNextSteps": "What should I do next?",
+  "explainCompareCrops": "Compare crops",
+  "explainPriorityAlert": "Priority alert for this field",
+  "explainNoAlerts": "The current forecast did not trigger a climate alert for this field.",
+  "explainCheckReading": "Confirm these sample values with a soil test before choosing a crop.",
+  "explainNextPlanting": "Check the planting window for {crop} ({window}) before you sow.",
+  "@explainNextPlanting": {
+    "placeholders": {
+      "crop": {
+        "type": "String"
+      },
+      "window": {
+        "type": "String"
+      }
+    }
+  },
+  "explainNoComparison": "Two eligible crops are needed for a comparison. Check Scenario test to see how changed conditions affect the ranking.",
+  "explainEqualScores": "The two crops have the same suitability score. Compare their planting windows and risks before choosing.",
+  "explainScoreLead": "{crop} scores {points} higher for the current conditions.",
+  "@explainScoreLead": {
+    "placeholders": {
+      "crop": {
+        "type": "String"
+      },
+      "points": {
+        "type": "String"
+      }
+    }
+  },
+  "explainScorePoints": "{count, plural, =1{1 point} other{{count} points}}",
+  "@explainScorePoints": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "explainStrengthLabel": "Why it fits",
+  "explainConcernLabel": "What to watch for",
+  "explainDemoForecast": "The forecast shown here uses sample data. Check a local forecast before acting.",
+  "explainDemoWeatherSoil": "This forecast and soil reading use sample data. Check your field and local forecast before acting."
 }

@@ -16,7 +16,6 @@ class MockExplanationService implements ExplanationService {
     required List<CropRecommendation> recommendations,
     required String languageCode,
   }) async {
-    await Future<void>.delayed(const Duration(milliseconds: 1300));
     final bangla = languageCode == 'bn';
     String digits(String value) =>
         bangla ? BengaliDigits.convert(value) : value;
