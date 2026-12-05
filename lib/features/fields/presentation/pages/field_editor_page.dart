@@ -9,6 +9,7 @@ import '../../../../core/utils/formatters.dart';
 import '../../../../core/widgets/app_button.dart';
 import '../../../../core/widgets/app_card.dart';
 import '../../../../core/widgets/app_text_field.dart';
+import '../../../../core/widgets/dictation_button.dart';
 import '../../../../core/widgets/empty_state.dart';
 import '../../../../core/widgets/round_icon_button.dart';
 import '../../domain/entities/field.dart';
@@ -264,6 +265,12 @@ class _FieldEditorFormState extends ConsumerState<_FieldEditorForm> {
                       controller: _nameController,
                       hint: l10n.fieldNameHint,
                       prefixIcon: Icons.landscape_outlined,
+                      suffixIcon: DictationButton(
+                        fieldLabel: l10n.fieldName,
+                        onResult: _saving
+                            ? null
+                            : (text) => _nameController.text = text,
+                      ),
                       textInputAction: TextInputAction.done,
                       validator: (value) {
                         if ((value ?? '').trim().isEmpty) {

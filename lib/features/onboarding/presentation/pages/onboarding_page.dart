@@ -79,17 +79,13 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
                   const SizedBox(width: 8),
                   Text(
                     l10n.appName,
-                    style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                      fontWeight: FontWeight.w700,
-                    ),
+                    style: Theme.of(context).textTheme.titleMedium
+                        ?.copyWith(fontWeight: FontWeight.w700),
                   ),
                   const Spacer(),
                   const LanguagePillButton(),
                   const SizedBox(width: 2),
-                  TextButton(
-                    onPressed: _finish,
-                    child: Text(l10n.skip),
-                  ),
+                  TextButton(onPressed: _finish, child: Text(l10n.skip)),
                 ],
               ),
             ),
@@ -117,9 +113,9 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
                               Text(
                                 slide.title,
                                 textAlign: TextAlign.center,
-                                style: Theme.of(
-                                  context,
-                                ).textTheme.headlineLarge,
+                                style: Theme.of(context)
+                                    .textTheme
+                                    .headlineLarge,
                               ),
                               const SizedBox(height: 10),
                               Text(
@@ -171,6 +167,14 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
                     icon: Icons.arrow_forward_rounded,
                     onPressed: _next,
                   ),
+                  if (_index == _slideCount - 1)
+                    Padding(
+                      padding: const EdgeInsets.only(top: 4),
+                      child: TextButton(
+                        onPressed: () => context.push('/plans'),
+                        child: Text(l10n.viewPlans),
+                      ),
+                    ),
                 ],
               ),
             ),
@@ -182,10 +186,7 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
 }
 
 class _ArtShell extends StatelessWidget {
-  const _ArtShell({
-    required this.gradient,
-    required this.children,
-  });
+  const _ArtShell({required this.gradient, required this.children});
 
   final Gradient gradient;
   final List<Widget> children;
@@ -404,10 +405,7 @@ class _MetricRow extends StatelessWidget {
         Expanded(
           child: Text(
             label,
-            style: const TextStyle(
-              fontSize: 11.5,
-              color: AppColors.inkMuted,
-            ),
+            style: const TextStyle(fontSize: 11.5, color: AppColors.inkMuted),
           ),
         ),
         Text(
@@ -588,19 +586,19 @@ class _PlannerArt extends StatelessWidget {
     final l10n = context.l10n;
     final rows = [
       (
-        name: context.localizedText('Mustard', 'সরিষা'),
+        name: context.l10n.onboardingMustard,
         fraction: 0.92,
         amount: 8400,
         color: AppColors.canopy,
       ),
       (
-        name: context.localizedText('Lentil', 'মসুর'),
+        name: context.l10n.onboardingLentil,
         fraction: 0.74,
         amount: 6200,
         color: AppColors.leaf,
       ),
       (
-        name: context.localizedText('Mung bean', 'মুগ'),
+        name: context.l10n.onboardingMungBean,
         fraction: 0.58,
         amount: 4800,
         color: AppColors.sun,
@@ -680,12 +678,7 @@ class _PlannerArt extends StatelessWidget {
 class _PlanBar extends StatelessWidget {
   const _PlanBar({required this.row});
 
-  final ({
-    String name,
-    double fraction,
-    int amount,
-    Color color,
-  }) row;
+  final ({String name, double fraction, int amount, Color color}) row;
 
   @override
   Widget build(BuildContext context) {

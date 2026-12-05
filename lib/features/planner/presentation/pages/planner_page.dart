@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../core/l10n/l10n_extension.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../../core/utils/bengali_digits.dart';
 import '../../../../core/utils/formatters.dart';
 import '../../../../core/widgets/app_button.dart';
 import '../../../../core/widgets/app_card.dart';
@@ -17,12 +18,14 @@ import '../../../../core/widgets/status_chip.dart';
 import '../../../advice/presentation/providers/advice_providers.dart';
 import '../../../fields/domain/entities/field.dart';
 import '../../../fields/presentation/providers/fields_providers.dart';
+import '../../../fields/presentation/utils/demo_field_labels.dart';
 import '../../../fields/presentation/widgets/field_pill_switcher.dart';
 import '../../../fields/presentation/widgets/water_source_selector.dart';
 import '../../../soil/presentation/providers/soil_providers.dart';
 import '../../../weather/presentation/providers/weather_providers.dart';
 import '../../domain/entities/planner_option.dart';
 import '../providers/planner_providers.dart';
+import '../widgets/budget_assistant_card.dart';
 
 class PlannerPage extends ConsumerStatefulWidget {
   const PlannerPage({super.key});
@@ -38,8 +41,7 @@ class _PlannerPageState extends ConsumerState<PlannerPage> {
   late final TextEditingController _areaController;
   late final TextEditingController _budgetController;
   late WaterSource _water;
-  List<PlannerOption>? _options;
-  bool _searched = false;
+  ({String fieldId, int budget, List<PlannerOption> options})? _result;
 
   @override
   void initState() {
@@ -73,10 +75,25 @@ class _PlannerPageState extends ConsumerState<PlannerPage> {
     }
   }
 
-  String? _validatePositive(String? value) {
-    final parsed = double.tryParse((value ?? '').trim());
-    if (parsed == null || parsed <= 0) return context.l10n.validationRange;
+  String _numericInput(String? input) =>
+      BengaliDigits.toAscii((input ?? '').trim());
+
+  String? _validateArea(String? value) {
+    final area = double.tryParse(_numericInput(value));
+    if (area == null || !area.isFinite || area <= 0) {
+      return context.l10n.validationRange;
+    }
     return null;
+  }
+
+  String? _validateBudget(String? value) {
+    final budget = int.tryParse(_numericInput(value));
+    if (budget == null || budget <= 0) return context.l10n.validationRange;
+    return null;
+  }
+
+  void _clearResults(String _) {
+    if (_result != null) setState(() => _result = null);
   }
 
   void _selectField(String fieldId, Field field) {
@@ -86,8 +103,7 @@ class _PlannerPageState extends ConsumerState<PlannerPage> {
     _budgetController.text = _budgetFor(decimals);
     setState(() {
       _water = field.waterSource;
-      _options = null;
-      _searched = false;
+      _result = null;
     });
   }
 
@@ -103,8 +119,8 @@ class _PlannerPageState extends ConsumerState<PlannerPage> {
         locationLabel: field.locationLabel,
       )),
     );
-    final decimals = double.parse(_areaController.text.trim());
-    final budget = int.parse(_budgetController.text.trim());
+    final decimals = double.parse(_numericInput(_areaController.text));
+    final budget = int.parse(_numericInput(_budgetController.text));
     final engine = ref.read(plannerEngineProvider);
 
     final options = engine.plan(
@@ -120,8 +136,7 @@ class _PlannerPageState extends ConsumerState<PlannerPage> {
     );
 
     setState(() {
-      _options = options;
-      _searched = true;
+      _result = (fieldId: field.id, budget: budget, options: options);
     });
     _scrollToResults();
   }
@@ -145,6 +160,7 @@ class _PlannerPageState extends ConsumerState<PlannerPage> {
     final fieldsAsync = ref.watch(fieldsProvider);
     final fields = fieldsAsync.value ?? const <Field>[];
     final field = ref.watch(selectedFieldProvider);
+    final result = _result?.fieldId == field?.id ? _result : null;
     final reading = field == null
         ? null
         : ref.watch(latestSoilReadingProvider(field.id));
@@ -275,26 +291,44 @@ class _PlannerPageState extends ConsumerState<PlannerPage> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Row(
+                              children: [
+                                const Icon(
+                                  Icons.auto_awesome_rounded,
+                                  color: AppColors.canopy,
+                                  size: 20,
+                                ),
+                                const SizedBox(width: 8),
+                                Expanded(
+                                  child: Text(
+                                    l10n.budgetAssistantTitle,
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .titleMedium,
+                                  ),
+                                ),
+                              ],
+                            ),
+                            const SizedBox(height: 12),
+                            Row(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Expanded(
                                   child: AppTextField(
-                                    label:
-                                        '${l10n.landArea} (${l10n.decimal})',
+                                    label: '${l10n.landArea} (${l10n.decimal})',
                                     controller: _areaController,
                                     hint: '20',
-                                    prefixIcon:
-                                        Icons.square_foot_outlined,
+                                    prefixIcon: Icons.square_foot_outlined,
                                     keyboardType:
                                         const TextInputType.numberWithOptions(
                                           decimal: true,
                                         ),
                                     inputFormatters: [
                                       FilteringTextInputFormatter.allow(
-                                        RegExp(r'[0-9.]'),
+                                        RegExp(r'[0-9০-৯.]'),
                                       ),
                                     ],
-                                    validator: _validatePositive,
+                                    validator: _validateArea,
+                                    onChanged: _clearResults,
                                   ),
                                 ),
                                 const SizedBox(width: 10),
@@ -307,9 +341,12 @@ class _PlannerPageState extends ConsumerState<PlannerPage> {
                                         Icons.account_balance_wallet_outlined,
                                     keyboardType: TextInputType.number,
                                     inputFormatters: [
-                                      FilteringTextInputFormatter.digitsOnly,
+                                      FilteringTextInputFormatter.allow(
+                                        RegExp(r'[0-9০-৯]'),
+                                      ),
                                     ],
-                                    validator: _validatePositive,
+                                    validator: _validateBudget,
+                                    onChanged: _clearResults,
                                   ),
                                 ),
                               ],
@@ -324,14 +361,13 @@ class _PlannerPageState extends ConsumerState<PlannerPage> {
                               selected: _water,
                               onChanged: (source) => setState(() {
                                 _water = source;
-                                _options = null;
-                                _searched = false;
+                                _result = null;
                               }),
                             ),
                             const SizedBox(height: 18),
                             AppButton(
-                              label: l10n.findCrops,
-                              icon: Icons.search_rounded,
+                              label: l10n.budgetAssistantSubmit,
+                              icon: Icons.auto_awesome_rounded,
                               onPressed: () => _findCrops(field),
                             ),
                           ],
@@ -339,35 +375,34 @@ class _PlannerPageState extends ConsumerState<PlannerPage> {
                       ),
                     ),
                     const SizedBox(height: 14),
-                    InfoBanner(
-                      message: l10n.plannerNote,
-                      tone: StatusTone.info,
-                      icon: Icons.tips_and_updates_outlined,
-                    ),
-                    const SizedBox(height: 18),
-                    if (!_searched)
+                    if (result == null)
                       InfoBanner(
                         message: l10n.plannerEmpty,
                         tone: StatusTone.neutral,
                         icon: Icons.savings_outlined,
                       )
-                    else if ((_options ?? []).isEmpty)
-                      EmptyState(
-                        icon: Icons.savings_outlined,
-                        title: l10n.plannerNoMatch,
-                        message: l10n.plannerNote,
-                      )
-                    else ...[
-                      SectionHeader(
+                    else
+                      BudgetAssistantCard(
                         key: _resultsKey,
-                        title: l10n.plannerResults,
+                        fieldName: field.displayName(context),
+                        budget: result.budget,
+                        options: result.options,
                       ),
+                    const SizedBox(height: 14),
+                    InfoBanner(
+                      message: l10n.plannerNote,
+                      tone: StatusTone.info,
+                      icon: Icons.tips_and_updates_outlined,
+                    ),
+                    if (result != null && result.options.isNotEmpty) ...[
+                      const SizedBox(height: 18),
+                      SectionHeader(title: l10n.plannerResults),
                       const SizedBox(height: 10),
-                      for (var i = 0; i < _options!.length; i++)
+                      for (var i = 0; i < result.options.length; i++)
                         Padding(
                           padding: const EdgeInsets.only(bottom: 10),
                           child: _PlannerOptionCard(
-                            option: _options![i],
+                            option: result.options[i],
                             rank: i + 1,
                           ),
                         ),
@@ -390,10 +425,7 @@ class _PlannerPageState extends ConsumerState<PlannerPage> {
 }
 
 class _PlannerOptionCard extends StatelessWidget {
-  const _PlannerOptionCard({
-    required this.option,
-    required this.rank,
-  });
+  const _PlannerOptionCard({required this.option, required this.rank});
 
   final PlannerOption option;
   final int rank;
@@ -488,10 +520,7 @@ class _PlannerOptionCard extends StatelessWidget {
               const SizedBox(width: 4),
               Text(
                 '${l10n.daysToHarvest}: ',
-                style: const TextStyle(
-                  fontSize: 10,
-                  color: AppColors.inkMuted,
-                ),
+                style: const TextStyle(fontSize: 10, color: AppColors.inkMuted),
               ),
               Text(
                 AppFormatters.days(context, option.daysToHarvest),
@@ -600,10 +629,7 @@ class _MoneyBlock extends StatelessWidget {
       children: [
         Text(
           label,
-          style: const TextStyle(
-            fontSize: 9.5,
-            color: AppColors.inkMuted,
-          ),
+          style: const TextStyle(fontSize: 9.5, color: AppColors.inkMuted),
         ),
         const SizedBox(height: 2),
         Text(
@@ -618,10 +644,7 @@ class _MoneyBlock extends StatelessWidget {
           secondary,
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
-          style: const TextStyle(
-            fontSize: 9,
-            color: AppColors.inkFaint,
-          ),
+          style: const TextStyle(fontSize: 9, color: AppColors.inkFaint),
         ),
       ],
     );

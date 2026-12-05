@@ -3,6 +3,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../fields/presentation/utils/demo_field_labels.dart';
+
 import '../../../../core/l10n/l10n_extension.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
@@ -10,6 +12,7 @@ import '../../../../core/utils/formatters.dart';
 import '../../../../core/widgets/app_button.dart';
 import '../../../../core/widgets/app_card.dart';
 import '../../../../core/widgets/app_text_field.dart';
+import '../../../../core/widgets/dictation_button.dart';
 import '../../../../core/widgets/empty_state.dart';
 import '../../../../core/widgets/info_banner.dart';
 import '../../../../core/widgets/round_icon_button.dart';
@@ -20,6 +23,7 @@ import '../../../fields/presentation/providers/fields_providers.dart';
 import '../../../fields/presentation/widgets/field_map_canvas.dart';
 import '../../data/datasources/simulated_probe.dart';
 import '../../domain/entities/soil_reading.dart';
+import '../dictated_soil_number.dart';
 import '../providers/soil_providers.dart';
 import '../soil_labels.dart';
 import '../widgets/reading_summary_card.dart';
@@ -122,6 +126,57 @@ class _SoilTestPageState extends ConsumerState<SoilTestPage> {
     return null;
   }
 
+  Widget _manualNumber({
+    required String label,
+    required TextEditingController controller,
+    required String hint,
+    required double min,
+    required double max,
+  }) {
+    return AppTextField(
+      label: label,
+      controller: controller,
+      hint: hint,
+      keyboardType: TextInputType.numberWithOptions(
+        decimal: true,
+        signed: min < 0,
+      ),
+      inputFormatters: [
+        FilteringTextInputFormatter.allow(
+          min < 0 ? RegExp(r'[-0-9.]') : RegExp(r'[0-9.]'),
+        ),
+      ],
+      suffixIcon: DictationButton(
+        fieldLabel: label,
+        onResult: _saving
+            ? null
+            : (text) {
+                final number = dictatedSoilNumber(text);
+                if (number == null ||
+                    _validateNumber(number, min: min, max: max) != null) {
+                  final l10n = context.l10n;
+                  ScaffoldMessenger.of(context)
+                    ..hideCurrentSnackBar()
+                    ..showSnackBar(
+                      SnackBar(
+                        content: Text(
+                          number == null
+                              ? l10n.voiceInvalidNumber
+                              : l10n.validationRange,
+                        ),
+                      ),
+                    );
+                  return;
+                }
+                controller.text = number;
+                setState(() => _preview = null);
+              },
+      ),
+      onChanged: (_) => setState(() => _preview = null),
+      validator: (value) => _validateNumber(value, min: min, max: max),
+    );
+  }
+
   void _takeManual() {
     if (!(_formKey.currentState?.validate() ?? false)) return;
     FocusScope.of(context).unfocus();
@@ -150,9 +205,8 @@ class _SoilTestPageState extends ConsumerState<SoilTestPage> {
     await ref.read(soilReadingsProvider.notifier).addReading(reading);
     if (!mounted) return;
     ref.read(selectedFieldIdProvider.notifier).select(field.id);
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(context.l10n.readingSaved)),
-    );
+    ScaffoldMessenger.of(context)
+        .showSnackBar(SnackBar(content: Text(context.l10n.readingSaved)));
     context.go('/advice');
   }
 
@@ -228,7 +282,7 @@ class _SoilTestPageState extends ConsumerState<SoilTestPage> {
                               ?.copyWith(fontWeight: FontWeight.w700),
                         ),
                         Text(
-                          field.name,
+                          field.displayName(context),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: Theme.of(context).textTheme.bodySmall
@@ -278,9 +332,8 @@ class _SoilTestPageState extends ConsumerState<SoilTestPage> {
                     _mode == _InputMode.probe
                         ? l10n.simulatedProbeBody
                         : l10n.manualEntryBody,
-                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                      height: 1.45,
-                    ),
+                    style: Theme.of(context).textTheme.bodySmall
+                        ?.copyWith(height: 1.45),
                   ),
                   const SizedBox(height: 16),
                   if (_mode == _InputMode.probe) ...[
@@ -299,10 +352,7 @@ class _SoilTestPageState extends ConsumerState<SoilTestPage> {
                     ),
                     const SizedBox(height: 10),
                     _PresetRow(
-                      presets: const [
-                        ProbePreset.waterlogged,
-                        ProbePreset.dry,
-                      ],
+                      presets: const [ProbePreset.waterlogged, ProbePreset.dry],
                       selected: _preset,
                       onSelect: _setPreset,
                     ),
@@ -322,50 +372,22 @@ class _SoilTestPageState extends ConsumerState<SoilTestPage> {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Expanded(
-                                child: AppTextField(
+                                child: _manualNumber(
                                   label: l10n.ph,
                                   controller: _phController,
                                   hint: '6.0 – 7.5',
-                                  keyboardType:
-                                      const TextInputType.numberWithOptions(
-                                        decimal: true,
-                                      ),
-                                  inputFormatters: [
-                                    FilteringTextInputFormatter.allow(
-                                      RegExp(r'[0-9.]'),
-                                    ),
-                                  ],
-                                  onChanged: (_) =>
-                                      setState(() => _preview = null),
-                                  validator: (value) => _validateNumber(
-                                    value,
-                                    min: 0,
-                                    max: 14,
-                                  ),
+                                  min: 0,
+                                  max: 14,
                                 ),
                               ),
                               const SizedBox(width: 10),
                               Expanded(
-                                child: AppTextField(
+                                child: _manualNumber(
                                   label: '${l10n.ec} (dS/m)',
                                   controller: _ecController,
                                   hint: '0 – 20',
-                                  keyboardType:
-                                      const TextInputType.numberWithOptions(
-                                        decimal: true,
-                                      ),
-                                  inputFormatters: [
-                                    FilteringTextInputFormatter.allow(
-                                      RegExp(r'[0-9.]'),
-                                    ),
-                                  ],
-                                  onChanged: (_) =>
-                                      setState(() => _preview = null),
-                                  validator: (value) => _validateNumber(
-                                    value,
-                                    min: 0,
-                                    max: 20,
-                                  ),
+                                  min: 0,
+                                  max: 20,
                                 ),
                               ),
                             ],
@@ -375,51 +397,22 @@ class _SoilTestPageState extends ConsumerState<SoilTestPage> {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Expanded(
-                                child: AppTextField(
+                                child: _manualNumber(
                                   label: '${l10n.moisture} (%)',
                                   controller: _moistureController,
                                   hint: '0 – 100',
-                                  keyboardType:
-                                      const TextInputType.numberWithOptions(
-                                        decimal: true,
-                                      ),
-                                  inputFormatters: [
-                                    FilteringTextInputFormatter.allow(
-                                      RegExp(r'[0-9.]'),
-                                    ),
-                                  ],
-                                  onChanged: (_) =>
-                                      setState(() => _preview = null),
-                                  validator: (value) => _validateNumber(
-                                    value,
-                                    min: 0,
-                                    max: 100,
-                                  ),
+                                  min: 0,
+                                  max: 100,
                                 ),
                               ),
                               const SizedBox(width: 10),
                               Expanded(
-                                child: AppTextField(
+                                child: _manualNumber(
                                   label: '${l10n.soilTemperature} (°C)',
                                   controller: _temperatureController,
                                   hint: '-10 – 60',
-                                  keyboardType:
-                                      const TextInputType.numberWithOptions(
-                                        decimal: true,
-                                        signed: true,
-                                      ),
-                                  inputFormatters: [
-                                    FilteringTextInputFormatter.allow(
-                                      RegExp(r'[-0-9.]'),
-                                    ),
-                                  ],
-                                  onChanged: (_) =>
-                                      setState(() => _preview = null),
-                                  validator: (value) => _validateNumber(
-                                    value,
-                                    min: -10,
-                                    max: 60,
-                                  ),
+                                  min: -10,
+                                  max: 60,
                                 ),
                               ),
                             ],
@@ -498,14 +491,14 @@ class _FieldContext extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  field.name,
+                  field.displayName(context),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: Theme.of(context).textTheme.titleSmall,
                 ),
                 const SizedBox(height: 2),
                 Text(
-                  '${field.locationLabel} · ${AppFormatters.areaPrimary(context, field.areaHectares)}',
+                  '${displayFieldLocation(context, field.locationLabel)} · ${AppFormatters.areaPrimary(context, field.areaHectares)}',
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: const TextStyle(
@@ -640,9 +633,7 @@ class _PresetTile extends StatelessWidget {
         height: 62,
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
         decoration: BoxDecoration(
-          color: selected
-              ? color.withValues(alpha: 0.1)
-              : AppColors.surface,
+          color: selected ? color.withValues(alpha: 0.1) : AppColors.surface,
           borderRadius: BorderRadius.circular(AppRadius.md),
           border: Border.all(
             color: selected ? color : AppColors.line,

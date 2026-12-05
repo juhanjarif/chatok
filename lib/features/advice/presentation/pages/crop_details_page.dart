@@ -13,6 +13,7 @@ import '../../../../core/widgets/round_icon_button.dart';
 import '../../../../core/widgets/section_header.dart';
 import '../../../../core/widgets/status_chip.dart';
 import '../../../fields/presentation/providers/fields_providers.dart';
+import '../../data/repositories/mock_crop_repository.dart';
 import '../../domain/entities/crop.dart';
 import '../../domain/entities/crop_recommendation.dart';
 import '../advice_labels.dart';
@@ -39,10 +40,7 @@ class CropDetailsPage extends ConsumerWidget {
     final recommendation = field == null
         ? null
         : ref.watch(
-            cropRecommendationProvider((
-              fieldId: field.id,
-              cropId: cropId,
-            )),
+            cropRecommendationProvider((fieldId: field.id, cropId: cropId)),
           );
 
     if (crop == null) {
@@ -96,9 +94,8 @@ class CropDetailsPage extends ConsumerWidget {
                   Expanded(
                     child: Text(
                       l10n.cropDetails,
-                      style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                        fontWeight: FontWeight.w700,
-                      ),
+                      style: Theme.of(context).textTheme.titleLarge
+                          ?.copyWith(fontWeight: FontWeight.w700),
                     ),
                   ),
                 ],
@@ -526,10 +523,7 @@ class _EconomicsCard extends StatelessWidget {
                 ),
               ),
               Text(
-                AppFormatters.money(
-                  context,
-                  economics.likelyProfitPerDecimal,
-                ),
+                AppFormatters.money(context, economics.likelyProfitPerDecimal),
                 style: const TextStyle(
                   fontSize: 16,
                   fontWeight: FontWeight.w700,
@@ -573,10 +567,7 @@ class _MoneyRow extends StatelessWidget {
         Expanded(
           child: Text(
             label,
-            style: const TextStyle(
-              fontSize: 10.5,
-              color: AppColors.inkMuted,
-            ),
+            style: const TextStyle(fontSize: 10.5, color: AppColors.inkMuted),
           ),
         ),
         Text(
@@ -606,14 +597,21 @@ class _SourcesCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            l10n.dataSources,
-            style: Theme.of(context).textTheme.titleSmall,
-          ),
+          Text(l10n.dataSources, style: Theme.of(context).textTheme.titleSmall),
           const SizedBox(height: 8),
-          _SourceRow(text: crop.requirements.sourceRef),
+          _SourceRow(
+            text:
+                crop.requirements.sourceRef ==
+                    MockCropRepository.requirementsSource
+                ? l10n.cropRequirementsSource
+                : crop.requirements.sourceRef,
+          ),
           const SizedBox(height: 6),
-          _SourceRow(text: crop.economics.sourceRef),
+          _SourceRow(
+            text: crop.economics.sourceRef == MockCropRepository.economicsSource
+                ? l10n.cropEconomicsSource
+                : crop.economics.sourceRef,
+          ),
           const SizedBox(height: 8),
           Text(
             l10n.assumptionsNote,

@@ -174,6 +174,15 @@ class MorePage extends ConsumerWidget {
               ),
             ),
             const SizedBox(height: 22),
+            AppCard(
+              padding: const EdgeInsets.symmetric(horizontal: 8),
+              child: _SimpleRow(
+                icon: Icons.credit_card_outlined,
+                label: l10n.plansTitle,
+                onTap: () => context.push('/plans'),
+              ),
+            ),
+            const SizedBox(height: 22),
             SectionHeader(title: l10n.tools),
             const SizedBox(height: 8),
             AppCard(

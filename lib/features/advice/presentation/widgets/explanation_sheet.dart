@@ -3,9 +3,15 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/l10n/l10n_extension.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../../core/utils/formatters.dart';
+import '../../../../core/widgets/app_card.dart';
 import '../../../../core/widgets/info_banner.dart';
 import '../../../../core/widgets/round_icon_button.dart';
 import '../../../../core/widgets/status_chip.dart';
+import '../../../alerts/presentation/alert_labels.dart';
+import '../../../alerts/presentation/providers/alerts_providers.dart';
+import '../../../fields/domain/entities/field.dart';
+import '../../../fields/presentation/utils/demo_field_labels.dart';
 import '../../../soil/domain/entities/soil_reading.dart';
 import '../../../weather/domain/entities/weather_forecast.dart';
 import '../../domain/entities/crop_recommendation.dart';
@@ -14,48 +20,55 @@ import '../providers/advice_providers.dart';
 class ExplanationSheet extends ConsumerStatefulWidget {
   const ExplanationSheet({
     super.key,
-    required this.fieldName,
+    required this.field,
     required this.reading,
     required this.forecast,
     required this.recommendations,
-    required this.languageCode,
   });
 
-  final String fieldName;
+  final Field field;
   final SoilReading reading;
   final WeatherForecast forecast;
   final List<CropRecommendation> recommendations;
-  final String languageCode;
 
   @override
   ConsumerState<ExplanationSheet> createState() => _ExplanationSheetState();
 }
 
+enum _ExplanationQuestion { why, nextSteps, compare }
+
 class _ExplanationSheetState extends ConsumerState<ExplanationSheet> {
-  late final Future<String> _explanation;
+  late Future<String> _explanation;
+  String? _languageCode;
+  _ExplanationQuestion _question = _ExplanationQuestion.why;
 
   @override
-  void initState() {
-    super.initState();
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final languageCode = Localizations.localeOf(context).languageCode;
+    if (_languageCode == languageCode) return;
+    _languageCode = languageCode;
     _explanation = ref
         .read(explanationServiceProvider)
         .explain(
-          fieldName: widget.fieldName,
+          fieldName: widget.field.displayName(context),
           reading: widget.reading,
           forecast: widget.forecast,
           recommendations: widget.recommendations,
-          languageCode: widget.languageCode,
+          languageCode: languageCode,
         );
   }
 
   String _fallbackText(BuildContext context) {
     final l10n = context.l10n;
-    final buff = StringBuffer(l10n.aiFallbackNote);
+    final buff = StringBuffer();
+    if (widget.recommendations.isEmpty) return l10n.noCropsInSeason;
     for (final recommendation in widget.recommendations.take(3)) {
-      buff.write('\n\n');
+      if (buff.isNotEmpty) buff.write('\n\n');
       buff.write(
         '${recommendation.crop.name.localized(context)} — '
-        '${recommendation.score}/100. ',
+        '${AppFormatters.number(context, recommendation.score)}/'
+        '${AppFormatters.number(context, 100)}. ',
       );
       buff.write(
         recommendation.factors
@@ -65,6 +78,125 @@ class _ExplanationSheetState extends ConsumerState<ExplanationSheet> {
       );
     }
     return buff.toString();
+  }
+
+  Widget _why(BuildContext context) {
+    final l10n = context.l10n;
+    return FutureBuilder<String>(
+      future: _explanation,
+      builder: (context, snapshot) {
+        if (snapshot.connectionState == ConnectionState.waiting) {
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const LinearProgressIndicator(),
+              const SizedBox(height: 8),
+              Text(l10n.aiThinking),
+            ],
+          );
+        }
+        final answer = snapshot.data?.trim();
+        final hasAnswer =
+            !snapshot.hasError && answer != null && answer.isNotEmpty;
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            if (!hasAnswer) ...[
+              InfoBanner(
+                message: l10n.aiFallbackNote,
+                tone: StatusTone.caution,
+                icon: Icons.cloud_off_outlined,
+              ),
+              const SizedBox(height: 12),
+            ],
+            Text(
+              hasAnswer ? answer : _fallbackText(context),
+              style: Theme.of(context).textTheme.bodyMedium,
+            ),
+          ],
+        );
+      },
+    );
+  }
+
+  Widget _nextSteps(BuildContext context) {
+    final l10n = context.l10n;
+    final alerts = ref.watch(alertsForFieldProvider(widget.field.id));
+    final alert = alerts.firstOrNull;
+    final crop = widget.recommendations.firstOrNull?.crop;
+    final steps = [
+      if (alert != null) ...alertActions(context, alert.type),
+      if (widget.reading.isSimulated) l10n.explainCheckReading,
+      if (crop != null)
+        l10n.explainNextPlanting(
+          crop.name.localized(context),
+          crop.plantingWindow.localized(context),
+        ),
+    ];
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        if (alert != null)
+          InfoBanner(
+            title: l10n.explainPriorityAlert,
+            message:
+                '${alertTypeLabel(context, alert.type)} · '
+                '${alertWindow(context, alert)}\n'
+                '${alertDescription(context, alert)}',
+            tone: alertSeverityTone(alert.severity),
+            icon: alertTypeIcon(alert.type),
+          )
+        else
+          Text(l10n.explainNoAlerts),
+        for (var i = 0; i < steps.length; i++)
+          Padding(
+            padding: const EdgeInsets.only(top: 12),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  '${AppFormatters.number(context, i + 1)}.',
+                  style: Theme.of(context).textTheme.titleSmall,
+                ),
+                const SizedBox(width: 8),
+                Expanded(child: Text(steps[i])),
+              ],
+            ),
+          ),
+      ],
+    );
+  }
+
+  Widget _compare(BuildContext context) {
+    final l10n = context.l10n;
+    if (widget.recommendations.length < 2) {
+      return Text(l10n.explainNoComparison);
+    }
+
+    final first = widget.recommendations.first;
+    final second = widget.recommendations[1];
+    final difference = first.score - second.score;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          difference == 0
+              ? l10n.explainEqualScores
+              : l10n.explainScoreLead(
+                  (difference > 0 ? first : second).crop.name.localized(
+                    context,
+                  ),
+                  l10n.explainScorePoints(difference.abs()),
+                ),
+        ),
+        for (final result in [first, second])
+          Padding(
+            padding: const EdgeInsets.only(top: 10),
+            child: _ComparisonCrop(result: result),
+          ),
+      ],
+    );
   }
 
   @override
@@ -140,74 +272,92 @@ class _ExplanationSheetState extends ConsumerState<ExplanationSheet> {
             ),
             const Divider(height: 1),
             Expanded(
-              child: FutureBuilder<String>(
-                future: _explanation,
-                builder: (context, snapshot) {
-                  if (snapshot.connectionState == ConnectionState.waiting) {
-                    return Center(
-                      child: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          const SizedBox(
-                            width: 26,
-                            height: 26,
-                            child: CircularProgressIndicator(
-                              strokeWidth: 2.4,
-                              color: AppColors.canopy,
-                            ),
-                          ),
-                          const SizedBox(height: 14),
-                          Text(
-                            l10n.aiThinking,
-                            style: const TextStyle(
-                              fontSize: 12,
-                              color: AppColors.inkMuted,
-                            ),
-                          ),
-                        ],
-                      ),
-                    );
-                  }
-
-                  final text = snapshot.hasError
-                      ? _fallbackText(context)
-                      : (snapshot.data ?? _fallbackText(context));
-
-                  return SingleChildScrollView(
-                    padding: const EdgeInsets.fromLTRB(20, 16, 20, 24),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        if (snapshot.hasError) ...[
-                          InfoBanner(
-                            message: l10n.aiFallbackNote,
-                            tone: StatusTone.caution,
-                            icon: Icons.cloud_off_outlined,
-                          ),
-                          const SizedBox(height: 12),
-                        ],
-                        Text(
-                          text,
-                          style: const TextStyle(
-                            fontSize: 13.5,
-                            height: 1.65,
-                            color: AppColors.ink,
-                          ),
+              child: ListView(
+                padding: const EdgeInsets.fromLTRB(20, 16, 20, 24),
+                children: [
+                  Wrap(
+                    spacing: 8,
+                    runSpacing: 6,
+                    children: [
+                      for (final (question, label) in [
+                        (_ExplanationQuestion.why, l10n.explainWhyCrop),
+                        (_ExplanationQuestion.nextSteps, l10n.explainNextSteps),
+                        (
+                          _ExplanationQuestion.compare,
+                          l10n.explainCompareCrops,
                         ),
-                        const SizedBox(height: 18),
-                        InfoBanner(
-                          message: l10n.prototypeNotice,
-                          tone: StatusTone.neutral,
-                          icon: Icons.science_outlined,
+                      ])
+                        ChoiceChip(
+                          label: Text(label),
+                          selected: _question == question,
+                          onSelected: (selected) {
+                            if (selected) setState(() => _question = question);
+                          },
                         ),
-                      ],
-                    ),
-                  );
-                },
+                    ],
+                  ),
+                  const SizedBox(height: 16),
+                  switch (_question) {
+                    _ExplanationQuestion.why => _why(context),
+                    _ExplanationQuestion.nextSteps => _nextSteps(context),
+                    _ExplanationQuestion.compare => _compare(context),
+                  },
+                  const SizedBox(height: 18),
+                  InfoBanner(
+                    message: widget.reading.isSimulated
+                        ? l10n.explainDemoWeatherSoil
+                        : l10n.explainDemoForecast,
+                    tone: StatusTone.neutral,
+                    icon: Icons.science_outlined,
+                  ),
+                ],
               ),
             ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+class _ComparisonCrop extends StatelessWidget {
+  const _ComparisonCrop({required this.result});
+
+  final CropRecommendation result;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final theme = Theme.of(context);
+    return AppCard(
+      color: AppColors.surfaceAlt,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            result.crop.name.localized(context),
+            style: theme.textTheme.titleSmall,
+          ),
+          const SizedBox(height: 4),
+          Text(
+            '${l10n.matchScore} · '
+            '${AppFormatters.number(context, result.score)}/'
+            '${AppFormatters.number(context, 100)}',
+          ),
+          Text(
+            '${l10n.plantingWindow} · '
+            '${result.crop.plantingWindow.localized(context)}',
+          ),
+          for (final (label, factor) in [
+            (l10n.explainStrengthLabel, result.strongestStrength),
+            (l10n.explainConcernLabel, result.strongestConcern),
+          ])
+            if (factor != null) ...[
+              const SizedBox(height: 8),
+              Text(label, style: theme.textTheme.titleSmall),
+              Text(factor.message.localized(context)),
+            ],
+        ],
       ),
     );
   }

@@ -18,7 +18,9 @@ import '../../features/planner/presentation/pages/planner_page.dart';
 import '../../features/shell/presentation/main_shell.dart';
 import '../../features/soil/presentation/pages/soil_test_page.dart';
 import '../../features/splash/presentation/splash_page.dart';
+import '../../features/subscriptions/presentation/pages/plans_page.dart';
 import '../../features/whatif/presentation/pages/what_if_page.dart';
+import '../l10n/l10n_extension.dart';
 import '../theme/app_colors.dart';
 import '../widgets/app_button.dart';
 
@@ -30,10 +32,7 @@ final routerProvider = Provider<GoRouter>((ref) {
     initialLocation: '/splash',
     debugLogDiagnostics: false,
     routes: [
-      GoRoute(
-        path: '/splash',
-        builder: (context, state) => const SplashPage(),
-      ),
+      GoRoute(path: '/splash', builder: (context, state) => const SplashPage()),
       GoRoute(
         path: '/language',
         builder: (context, state) => const LanguagePage(),
@@ -42,6 +41,7 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: '/onboarding',
         builder: (context, state) => const OnboardingPage(),
       ),
+      GoRoute(path: '/plans', builder: (context, state) => const PlansPage()),
       GoRoute(
         path: '/sign-in',
         builder: (context, state) => const SignInPage(),
@@ -54,14 +54,8 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: '/planner',
         builder: (context, state) => const PlannerPage(),
       ),
-      GoRoute(
-        path: '/whatif',
-        builder: (context, state) => const WhatIfPage(),
-      ),
-      GoRoute(
-        path: '/about',
-        builder: (context, state) => const AboutPage(),
-      ),
+      GoRoute(path: '/whatif', builder: (context, state) => const WhatIfPage()),
+      GoRoute(path: '/about', builder: (context, state) => const AboutPage()),
       StatefulShellRoute.indexedStack(
         builder: (context, state, navigationShell) =>
             MainShell(navigationShell: navigationShell),
@@ -80,9 +74,8 @@ final routerProvider = Provider<GoRouter>((ref) {
                   GoRoute(
                     path: ':id',
                     parentNavigatorKey: _rootNavigatorKey,
-                    builder: (context, state) => FieldDetailsPage(
-                      fieldId: state.pathParameters['id']!,
-                    ),
+                    builder: (context, state) =>
+                        FieldDetailsPage(fieldId: state.pathParameters['id']!),
                     routes: [
                       GoRoute(
                         path: 'edit',
@@ -94,9 +87,8 @@ final routerProvider = Provider<GoRouter>((ref) {
                       GoRoute(
                         path: 'soil',
                         parentNavigatorKey: _rootNavigatorKey,
-                        builder: (context, state) => SoilTestPage(
-                          fieldId: state.pathParameters['id']!,
-                        ),
+                        builder: (context, state) =>
+                            SoilTestPage(fieldId: state.pathParameters['id']!),
                       ),
                     ],
                   ),
@@ -140,16 +132,12 @@ final routerProvider = Provider<GoRouter>((ref) {
         ],
       ),
     ],
-    errorBuilder: (context, state) => _RouteErrorPage(
-      message: state.error?.toString() ?? 'Page not found',
-    ),
+    errorBuilder: (context, state) => const _RouteErrorPage(),
   );
 });
 
 class _RouteErrorPage extends StatelessWidget {
-  const _RouteErrorPage({required this.message});
-
-  final String message;
+  const _RouteErrorPage();
 
   @override
   Widget build(BuildContext context) {
@@ -168,13 +156,13 @@ class _RouteErrorPage extends StatelessWidget {
               ),
               const SizedBox(height: 12),
               Text(
-                message,
+                context.l10n.pageNotFound,
                 textAlign: TextAlign.center,
                 style: Theme.of(context).textTheme.bodySmall,
               ),
               const SizedBox(height: 16),
               AppButton(
-                label: 'Back to fields',
+                label: context.l10n.backToFields,
                 expand: false,
                 onPressed: () => context.go('/fields'),
               ),

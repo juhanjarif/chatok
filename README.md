@@ -38,6 +38,12 @@ Smallholder farmers make season-defining decisions with fragmented information: 
 7. From **More**, try the **Land planner** and **Climate what-if** tools.
 8. Open **Alerts** to review forecast-driven warnings across every field.
 
+## Voice input
+
+Tap the microphone beside the field name in **Add field** or **Edit field**, or beside a measurement in **Soil test → Manual entry**. For a measurement, say one value at a time. Review the transcript and tap **Use text**, then edit or save it as usual.
+
+Dictation uses English or Bangla based on the app language. It needs microphone permission and speech recognition support from the browser or Android device. The browser or device may process speech online. On the web, use HTTPS or localhost.
+
 ## Screens
 
 | Fields | Field details | Planner | What-if |

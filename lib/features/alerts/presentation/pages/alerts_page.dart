@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../fields/presentation/utils/demo_field_labels.dart';
+
 import '../../../../core/l10n/l10n_extension.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
@@ -77,10 +79,7 @@ class AlertsPage extends ConsumerWidget {
               ],
             ),
             const SizedBox(height: 16),
-            _AlertSummary(
-              count: alerts.length,
-              fieldCount: fieldCount,
-            ),
+            _AlertSummary(count: alerts.length, fieldCount: fieldCount),
             const SizedBox(height: 18),
             if (alerts.isEmpty)
               EmptyState(
@@ -97,8 +96,7 @@ class AlertsPage extends ConsumerWidget {
                   child: _AlertCard(
                     alert: alert,
                     field: ref.watch(fieldByIdProvider(alert.fieldId)),
-                    onTap: () =>
-                        context.push('/fields/${alert.fieldId}'),
+                    onTap: () => context.push('/fields/${alert.fieldId}'),
                   ),
                 ),
               const SizedBox(height: 4),
@@ -155,9 +153,7 @@ class _AlertSummary extends StatelessWidget {
               borderRadius: BorderRadius.circular(14),
             ),
             child: Icon(
-              hasAlerts
-                  ? Icons.warning_amber_rounded
-                  : Icons.verified_outlined,
+              hasAlerts ? Icons.warning_amber_rounded : Icons.verified_outlined,
               size: 22,
               color: Colors.white,
             ),
@@ -260,10 +256,7 @@ class _AlertCard extends StatelessWidget {
                         ),
                         const SizedBox(width: 6),
                         StatusChip(
-                          label: alertSeverityLabel(
-                            context,
-                            alert.severity,
-                          ),
+                          label: alertSeverityLabel(context, alert.severity),
                           tone: tone,
                           dense: true,
                         ),
@@ -280,7 +273,7 @@ class _AlertCard extends StatelessWidget {
                         const SizedBox(width: 3),
                         Expanded(
                           child: Text(
-                            '${field?.name ?? l10n.fieldDetails} · '
+                            '${field?.displayName(context) ?? l10n.fieldDetails} · '
                             '${alertWindow(context, alert)}',
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,

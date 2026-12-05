@@ -42,9 +42,8 @@ class AboutPage extends StatelessWidget {
                   Expanded(
                     child: Text(
                       l10n.about,
-                      style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                        fontWeight: FontWeight.w700,
-                      ),
+                      style: Theme.of(context).textTheme.titleLarge
+                          ?.copyWith(fontWeight: FontWeight.w700),
                     ),
                   ),
                 ],
@@ -136,9 +135,9 @@ class AboutPage extends StatelessWidget {
                           label: 'FAO EcoCrop',
                         ),
                         const SizedBox(height: 6),
-                        const _SourceRow(
+                        _SourceRow(
                           icon: Icons.menu_book_outlined,
-                          label: 'BARI crop guidance',
+                          label: l10n.bariCropGuidance,
                         ),
                       ],
                     ),

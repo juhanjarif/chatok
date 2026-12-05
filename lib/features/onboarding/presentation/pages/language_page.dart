@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../core/l10n/l10n_extension.dart';
+import '../../../../l10n/generated/app_localizations.dart';
 import '../../../../core/l10n/locale_controller.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
@@ -47,14 +48,14 @@ class LanguagePage extends ConsumerWidget {
                     Text(
                       l10n.chooseLanguageSubtitle,
                       textAlign: TextAlign.center,
-                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                        color: AppColors.inkMuted,
-                      ),
+                      style: Theme.of(context).textTheme.bodyMedium
+                          ?.copyWith(color: AppColors.inkMuted),
                     ),
                     const SizedBox(height: 32),
                     _LanguageOption(
                       title: 'English',
-                      sample: 'Climate-smart farming, field by field.',
+                      sample: lookupAppLocalizations(const Locale('en'))
+                          .appTagline,
                       glyph: 'A',
                       selected: locale.languageCode == 'en',
                       onTap: () => ref
@@ -64,7 +65,8 @@ class LanguagePage extends ConsumerWidget {
                     const SizedBox(height: 12),
                     _LanguageOption(
                       title: 'বাংলা',
-                      sample: 'মাঠ ধরে ধরে জলবায়ু-স্মার্ট চাষ।',
+                      sample: lookupAppLocalizations(const Locale('bn'))
+                          .appTagline,
                       glyph: 'অ',
                       selected: locale.languageCode == 'bn',
                       onTap: () => ref
@@ -158,10 +160,7 @@ class _LanguageOption extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    title,
-                    style: Theme.of(context).textTheme.titleMedium,
-                  ),
+                  Text(title, style: Theme.of(context).textTheme.titleMedium),
                   const SizedBox(height: 2),
                   Text(
                     sample,

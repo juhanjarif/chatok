@@ -1,7 +1,7 @@
 {
   "@@locale": "en",
   "appName": "Chatok",
-  "appTagline": "Climate-smart farming, field by field.",
+  "appTagline": "Smarter farming for every field.",
   "continueLabel": "Continue",
   "getStarted": "Get started",
   "next": "Next",
@@ -22,24 +22,25 @@
   "search": "Search",
   "optional": "Optional",
   "comingSoon": "Coming soon",
-  "demoMode": "Prototype — data is illustrative",
+  "demoMode": "Prototype — data shown here is for demonstration only",
   "language": "Language",
   "english": "English",
   "bangla": "বাংলা",
   "chooseLanguage": "Choose your language",
   "chooseLanguageSubtitle": "You can change this any time from Settings.",
   "simulated": "Simulated",
-  "simulatedData": "Simulated data",
-  "manualEntry": "Manual entry",
-  "simulatedNotice": "Simulated probe data — not a real measurement.",
-  "decisionSupport": "Decision support only — not a guarantee.",
-  "assumptionsNote": "Costs and income are illustrative ranges, not market data.",
+  "simulatedData": "Demo data",
+  "manualEntry": "Enter manually",
+  "simulatedNotice": "Demo probe data — this is not a real soil measurement.",
+  "decisionSupport": "Use this as guidance, not a guarantee.",
+  "assumptionsNote": "Cost and income ranges are examples, not current market prices.",
   "offlineData": "Showing saved data",
   "updatedAgo": "Updated {hours}h ago",
   "@updatedAgo": {
     "placeholders": {
       "hours": {
-        "type": "int"
+        "type": "int",
+        "format": "decimalPattern"
       }
     }
   },
@@ -58,16 +59,16 @@
   "perDecimal": "per decimal",
   "score": "Score",
   "all": "All",
-  "onboardingBadge": "Built for climate-vulnerable farms",
-  "onboardingTitle1": "Know your soil before you sow",
-  "onboardingBody1": "Map your field and test salinity, pH and moisture. Get crop advice that fits your land.",
-  "onboardingTitle2": "Turn forecasts into timely action",
-  "onboardingBody2": "Local rain, heat and dry-spell alerts with clear steps to protect your crop and income.",
-  "onboardingTitle3": "Plan with confidence, not guesswork",
+  "onboardingBadge": "Built for farms facing climate risks",
+  "onboardingTitle1": "Know your soil before planting",
+  "onboardingBody1": "Map your field and check salinity, pH and moisture. See which crops suit your land.",
+  "onboardingTitle2": "Act early using the forecast",
+  "onboardingBody2": "Get rain, heat and dry-spell alerts, with clear steps to protect your crop and income.",
+  "onboardingTitle3": "Plan with information, not guesswork",
   "onboardingBody3": "Compare costs, income ranges and climate risks before you invest in a season.",
   "onboardingFooter": "Supports English and বাংলা",
   "welcomeBack": "Welcome back",
-  "signInSubtitle": "Sign in to continue planning your season.",
+  "signInSubtitle": "Sign in to continue planning your crops.",
   "createAccount": "Create account",
   "signUpSubtitle": "Set up your farmer profile in a minute.",
   "email": "Email",
@@ -76,7 +77,7 @@
   "signIn": "Sign in",
   "signUp": "Sign up",
   "continueAsGuest": "Continue as guest",
-  "guestNote": "Guest data stays on this device in the prototype.",
+  "guestNote": "In this prototype, guest data stays on this device.",
   "noAccount": "New to Chatok?",
   "haveAccount": "Already have an account?",
   "emailHint": "you@example.com",
@@ -102,12 +103,12 @@
       }
     }
   },
-  "homeSubtitle": "Here is what your fields need today.",
+  "homeSubtitle": "See what your fields need today.",
   "myFields": "My fields",
-  "myFieldsSubtitle": "Track soil and weather for each plot.",
+  "myFieldsSubtitle": "Check soil and weather for each field.",
   "addField": "Add field",
   "noFieldsTitle": "No fields yet",
-  "noFieldsBody": "Add your first field to get soil-aware crop advice.",
+  "noFieldsBody": "Add a field to get crop advice based on its soil.",
   "addFirstField": "Add my first field",
   "todaysWeather": "Today's weather",
   "sevenDayForecast": "7-day forecast",
@@ -121,14 +122,14 @@
   "weatherCloudy": "Cloudy",
   "weatherRain": "Rain",
   "weatherStorm": "Storm",
-  "plantingWeatherGood": "Good window for field work",
+  "plantingWeatherGood": "Good time for field work",
   "heavyRainRisk": "Heavy rain risk",
   "drySpellRisk": "Dry spell risk",
   "weatherSource": "Forecast: Open-Meteo",
   "quickActions": "Quick actions",
   "quickSoilTest": "Soil test",
   "quickPlanner": "Land planner",
-  "quickWhatIf": "What-if",
+  "quickWhatIf": "Scenario test",
   "quickAlerts": "Alerts",
   "fieldDetails": "Field details",
   "fieldNotFound": "Field not found",
@@ -136,25 +137,25 @@
   "area": "Area",
   "location": "Location",
   "waterSource": "Water source",
-  "lastReading": "Last reading",
+  "lastReading": "Latest reading",
   "soilHealth": "Soil health",
   "viewAdvice": "View crop advice",
   "testSoil": "Test soil",
   "editField": "Edit field",
   "deleteField": "Delete field",
-  "deleteFieldQuestion": "Delete this field and its readings?",
+  "deleteFieldQuestion": "Delete this field and its soil readings?",
   "deleteFieldBody": "This cannot be undone in the prototype.",
   "fieldName": "Field name",
   "fieldNameHint": "e.g. North paddy",
   "fieldNameRequired": "Enter a field name.",
-  "drawField": "Draw field boundary",
-  "drawFieldHint": "Tap the map to add corners. Tap a corner again to remove it.",
-  "useMyLocation": "Use my location",
+  "drawField": "Mark field boundary",
+  "drawFieldHint": "Tap the map to mark boundary points. Tap a point again to remove it.",
+  "useMyLocation": "Use demo location",
   "clearPoints": "Clear points",
-  "areaCalculated": "Calculated area",
+  "areaCalculated": "Estimated area",
   "addCornerHint": "Add at least 3 corners to calculate area.",
   "saveField": "Save field",
-  "mapIllustration": "Illustrative map — not to scale",
+  "mapIllustration": "Demo map — not to scale",
   "demoLocation": "Demo location near Savar",
   "waterRain": "Rain-fed",
   "waterIrrigation": "Irrigation",
@@ -164,15 +165,15 @@
   "readingSaved": "Soil reading saved",
   "saveReading": "Save reading",
   "soilTestTitle": "Soil test",
-  "soilTestSubtitle": "Choose a simulated preset or enter lab values manually.",
-  "chooseReadingMethod": "How do you want to add a reading?",
-  "simulatedProbeTitle": "Simulated soil probe",
-  "simulatedProbeBody": "Pick a field condition. The probe adds small sensor noise.",
-  "manualEntryTitle": "Enter values manually",
-  "manualEntryBody": "Use numbers from a lab test or a farm officer's reading.",
+  "soilTestSubtitle": "Choose a demo condition or enter test values yourself.",
+  "chooseReadingMethod": "How would you like to add the soil reading?",
+  "simulatedProbeTitle": "Demo soil probe",
+  "simulatedProbeBody": "Choose a field condition. Values will vary slightly to simulate a sensor.",
+  "manualEntryTitle": "Enter values yourself",
+  "manualEntryBody": "Use values from a lab test or an agricultural officer.",
   "presets": "Field conditions",
-  "presetSaline": "Saline coastal",
-  "presetLoam": "Healthy loam",
+  "presetSaline": "Saline soil",
+  "presetLoam": "Healthy loam soil",
   "presetWaterlogged": "Waterlogged",
   "presetDry": "Dry spell",
   "takeReading": "Take reading",
@@ -186,13 +187,13 @@
   "readingSummary": "Reading summary",
   "interpretation": "What this means",
   "interpretationGood": "Within a healthy range for most crops.",
-  "interpretationCaution": "Borderline — choose tolerant crops and monitor closely.",
-  "interpretationPoor": "Outside the safe range — take action before planting.",
+  "interpretationCaution": "Near the limit — choose tolerant crops and keep monitoring the soil.",
+  "interpretationPoor": "Outside the preferred range — take action before planting.",
   "ecGood": "Low salinity",
   "ecCaution": "Moderate salinity",
   "ecPoor": "High salinity",
   "phGood": "Near neutral",
-  "phCaution": "Slightly off neutral",
+  "phCaution": "Slightly acidic or alkaline",
   "phPoor": "Strongly acidic or alkaline",
   "moistureGood": "Good moisture",
   "moistureCaution": "Dry or wet — watch it",
@@ -202,61 +203,63 @@
   "validationRequired": "Enter all values.",
   "validationRange": "Value is outside the allowed range.",
   "adviceTitle": "Crop advice",
-  "adviceSubtitle": "Ranked for this field's soil and the season ahead.",
-  "bestMatch": "Best match",
+  "adviceSubtitle": "Ranked by how well each crop suits this field and season.",
+  "bestMatch": "Most suitable",
   "cropDetails": "Crop details",
-  "rankedCrops": "Ranked crops",
-  "matchScore": "Match",
-  "goodFit": "Good fit",
-  "marginal": "Marginal",
+  "rankedCrops": "Crops by suitability",
+  "matchScore": "Suitability",
+  "goodFit": "Suitable",
+  "marginal": "Limited suitability",
   "risky": "Risky",
   "plantingWindow": "Planting window",
-  "whyThisCrop": "Why this ranking",
+  "whyThisCrop": "Why it ranked here",
   "suitableVarieties": "Tolerant varieties",
-  "estimatedEconomics": "Estimated economics",
+  "estimatedEconomics": "Estimated cost and income",
   "costRange": "Cost per decimal",
   "incomeRange": "Income per decimal",
   "profitRange": "Likely profit",
   "lowLabel": "Low",
   "likelyLabel": "Likely",
   "highLabel": "High",
-  "assumptionTag": "Assumption",
+  "assumptionTag": "Estimate",
   "explainResult": "Explain this result",
-  "aiExplanation": "AI explanation",
-  "aiThinking": "Building a plain-language explanation…",
-  "aiFallbackNote": "AI is unavailable, so this explanation was built from the engine's reasons.",
-  "aiDisclaimer": "Generated explanation. The ranking itself comes from transparent rules.",
-  "uncertainty": "Uncertainty",
+  "aiExplanation": "Simple explanation",
+  "aiThinking": "Preparing a simple explanation…",
+  "aiFallbackNote": "Couldn’t prepare the full explanation, so the ranking reasons are shown instead.",
+  "aiDisclaimer": "This explanation summarizes the same rules used for the ranking.",
+  "uncertainty": "Limits of this result",
   "uncertaintyBody": "Based on a simulated reading and a 7-day forecast. Crop data is cited but local conditions vary.",
   "selectFieldTitle": "Choose a field",
   "selectFieldBody": "Crop advice is specific to each field's soil and location.",
-  "noCropsInSeason": "No crops match this season and soil. Try the what-if explorer.",
+  "noCropsInSeason": "No crop currently suits this soil and season. Try changing conditions in Scenario test.",
   "scoreExcellent": "Excellent",
-  "scoreStrong": "Strong",
+  "scoreStrong": "Very good",
   "scoreFair": "Fair",
   "filterSeason": "Season",
   "seasonRabi": "Rabi",
   "seasonKharif": "Kharif",
   "seasonAll": "All seasons",
   "alertsTitle": "Climate alerts",
-  "alertsSubtitle": "Forecast-driven warnings for each field.",
-  "alertsAcrossFields": "{count} alerts across {fields} fields",
+  "alertsSubtitle": "Weather warnings for each field based on the forecast.",
+  "alertsAcrossFields": "{count, plural, =0{No alerts} =1{1 alert} other{{count} alerts}} across {fields, plural, =0{no fields} =1{1 field} other{{fields} fields}}",
   "@alertsAcrossFields": {
     "placeholders": {
       "count": {
-        "type": "int"
+        "type": "int",
+        "format": "decimalPattern"
       },
       "fields": {
-        "type": "int"
+        "type": "int",
+        "format": "decimalPattern"
       }
     }
   },
   "activeAlerts": "Active alerts",
   "noAlertsTitle": "No alerts right now",
-  "noAlertsBody": "We will show a warning here when the forecast crosses a threshold.",
+  "noAlertsBody": "A warning will appear here when forecast conditions may create a risk.",
   "recommendedActions": "Recommended actions",
   "timeWindow": "Time window",
-  "alertSourceNote": "Alerts are derived from public forecast data, not our own disaster forecast.",
+  "alertSourceNote": "Alerts are based on public forecast data; they are not official disaster warnings.",
   "severity": "Severity",
   "alertHeavyRain": "Heavy rainfall",
   "alertDrySpell": "Dry spell",
@@ -266,10 +269,12 @@
   "@alertHeavyRainBody": {
     "placeholders": {
       "mm": {
-        "type": "int"
+        "type": "int",
+        "format": "decimalPattern"
       },
       "hours": {
-        "type": "int"
+        "type": "int",
+        "format": "decimalPattern"
       }
     }
   },
@@ -277,7 +282,8 @@
   "@alertDrySpellBody": {
     "placeholders": {
       "days": {
-        "type": "int"
+        "type": "int",
+        "format": "decimalPattern"
       }
     }
   },
@@ -285,15 +291,16 @@
   "@alertHeatBody": {
     "placeholders": {
       "temp": {
-        "type": "int"
+        "type": "int",
+        "format": "decimalPattern"
       }
     }
   },
-  "alertWaterloggingBody": "Prolonged rain may saturate low-lying areas.",
+  "alertWaterloggingBody": "Continued rain may cause waterlogging in low-lying fields.",
   "alertRainAction1": "Clear drains around the field.",
   "alertRainAction2": "Harvest mature crops early if possible.",
-  "alertRainAction3": "Delay sowing until water recedes.",
-  "alertDryAction1": "Mulch to reduce moisture loss.",
+  "alertRainAction3": "Wait until standing water drains before sowing.",
+  "alertDryAction1": "Use mulch to keep moisture in the soil.",
   "alertDryAction2": "Prioritise irrigation for young plants.",
   "alertDryAction3": "Choose short-duration, drought-tolerant crops.",
   "alertHeatAction1": "Irrigate in the early morning or evening.",
@@ -303,8 +310,8 @@
   "alertWaterlogAction2": "Move seedlings to higher ground.",
   "alertWaterlogAction3": "Avoid walking on saturated soil.",
   "plannerTitle": "Unused-land planner",
-  "plannerSubtitle": "Turn idle land into short-season income.",
-  "availableLand": "Available land",
+  "plannerSubtitle": "Find short-duration crops for unused land.",
+  "availableLand": "Land available to plant",
   "budget": "Budget",
   "budgetHint": "Total budget in BDT",
   "findCrops": "Find suitable crops",
@@ -314,27 +321,28 @@
   "estimatedIncome": "Estimated income",
   "climateRisk": "Main climate risk",
   "plannerEmpty": "Enter your land and budget to see options.",
-  "plannerNoMatch": "No crop fits these limits. Try a larger budget or irrigation.",
-  "plannerNote": "Ranges are assumptions built from public data. Verify with a local officer before investing.",
+  "plannerNoMatch": "No crop fits these settings. Try increasing the budget or choosing irrigation.",
+  "plannerNote": "These ranges are estimates based on public data. Check with a local agricultural officer before investing.",
   "waterAvailability": "Water availability",
   "landArea": "Land area",
   "areaUnit": "Unit",
   "returnRange": "Return range",
   "fitScore": "Fit",
   "perDecimalProfit": "Likely profit per decimal",
-  "whatIfTitle": "Climate what-if",
-  "whatIfSubtitle": "Move the sliders and watch the crop ranking change instantly.",
+  "whatIfTitle": "Scenario test",
+  "whatIfSubtitle": "Change rainfall, temperature or salinity and see how crop suitability changes.",
   "rainfallChange": "Rainfall change",
   "temperatureChange": "Temperature change",
   "salinityLevel": "Salinity (EC)",
-  "scenarioNow": "Scenario",
-  "currentRanking": "Current ranking",
-  "rankingShift": "Ranking shift",
+  "scenarioNow": "Changed conditions",
+  "currentRanking": "Current order",
+  "rankingShift": "Change in ranking",
   "movedUp": "Up {places}",
   "@movedUp": {
     "placeholders": {
       "places": {
-        "type": "int"
+        "type": "int",
+        "format": "decimalPattern"
       }
     }
   },
@@ -342,12 +350,13 @@
   "@movedDown": {
     "placeholders": {
       "places": {
-        "type": "int"
+        "type": "int",
+        "format": "decimalPattern"
       }
     }
   },
   "unchanged": "Unchanged",
-  "whatIfNote": "Scenario comparison only — not a yield prediction.",
+  "whatIfNote": "This only compares scenarios; it does not predict yield.",
   "resetScenario": "Reset to field data",
   "baseline": "Field data",
   "scenario": "Scenario",
@@ -361,28 +370,249 @@
   "settings": "Settings",
   "languageSettings": "App language",
   "about": "About Chatok",
-  "aboutBody": "Chatok is a climate-adaptive decision support prototype for smallholder farmers in Bangladesh. It combines field-level soil readings with public weather and climate data to suggest crops, warn about weather risks and plan idle land.",
+  "aboutBody": "Chatok is a prototype that helps smallholder farmers in Bangladesh make farming decisions. It uses soil readings and public weather and climate data to suggest crops, flag weather risks and help plan what to grow on unused land.",
   "dataSources": "Data sources",
   "dataSourcesBody": "Open-Meteo forecast and historical climate data (simulated); FAO EcoCrop and national extension guidance for crop requirements; simulated soil probe for demonstrations.",
   "version": "Version",
-  "prototypeNotice": "Weather and soil data are illustrative.",
+  "prototypeNotice": "Weather and soil data in this prototype are for demonstration.",
   "ourVision": "Our vision",
   "visionBody": "Vulnerability assessments, long-term monitoring, community climate reports and recovery guidance.",
   "sdgLabel": "Aligned with SDG 2, 13 and 1",
-  "weatherAlertChip": "{count} alerts for this field",
+  "weatherAlertChip": "{count, plural, =0{No alerts for this field} =1{1 alert for this field} other{{count} alerts for this field}}",
   "@weatherAlertChip": {
     "placeholders": {
       "count": {
-        "type": "int"
+        "type": "int",
+        "format": "decimalPattern"
       }
     }
   },
-  "fieldCount": "{count} fields",
+  "fieldCount": "{count, plural, =0{No fields} =1{1 field} other{{count} fields}}",
   "@fieldCount": {
     "placeholders": {
       "count": {
-        "type": "int"
+        "type": "int",
+        "format": "decimalPattern"
       }
     }
-  }
+  },
+  "dictate": "Dictate",
+  "voiceStarting": "Waiting for the microphone…",
+  "voiceListening": "Listening…",
+  "voiceFinishing": "Transcribing…",
+  "voiceUnavailable": "Voice input is unavailable. Check microphone permissions and speech support, or type the value.",
+  "voiceNoSpeech": "No speech was recognized. Try again or type the value.",
+  "voiceInvalidNumber": "Say one number for this field, or type the value.",
+  "voiceStop": "Stop listening",
+  "voiceUse": "Use text",
+  "pageNotFound": "Page not found",
+  "backToFields": "Back to fields",
+  "fieldsLoadError": "Could not load your fields. Try again.",
+  "cropRequirementsSource": "FAO EcoCrop; BARI crop guide (illustrative values)",
+  "cropEconomicsSource": "Public cost-of-production estimates (illustrative range)",
+  "bariCropGuidance": "BARI crop guidance",
+  "demoNorthPaddy": "North paddy",
+  "demoCoastalPlot": "Coastal plot",
+  "demoKitchenGarden": "Kitchen garden",
+  "demoSavar": "Savar, Dhaka",
+  "demoBatiaghata": "Batiaghata, Khulna",
+  "onboardingMustard": "Mustard",
+  "onboardingLentil": "Lentil",
+  "onboardingMungBean": "Mung bean",
+  "plansTitle": "Plans & pricing",
+  "viewPlans": "View plans",
+  "plansPreviewNote": "Preview pricing and plan limits. Paid upgrades are coming soon.",
+  "planFree": "Free",
+  "planPlus": "Plus",
+  "planPremium": "Premium",
+  "planRecommended": "Recommended",
+  "planMonthlyPrice": "{price}/month",
+  "@planMonthlyPrice": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "planAnnualPrice": "{price}/year",
+  "@planAnnualPrice": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "planFreeForever": "Free forever",
+  "planFreeTagline": "Know your land.",
+  "planPlusTagline": "Plan smarter. Grow better.",
+  "planPremiumTagline": "Manage more. Stay ahead.",
+  "planFreeDescription": "Essential tools for everyday farming.",
+  "planPlusDescription": "Plan better and make informed farming decisions.",
+  "planPremiumDescription": "Advanced tools for commercial farming.",
+  "planUpgradePlus": "Upgrade to Plus",
+  "planPlusComingSoon": "Plus is coming soon",
+  "planPlusPreviewBody": "You can keep using the Free plan while Plus is in development.",
+  "planOnePlot": "Manage {count} plot of land",
+  "@planOnePlot": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "planPlotLimit": "Manage up to {count} plots",
+  "@planPlotLimit": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "planSoilHealth": "Soil health assessment",
+  "planCropSuggestions": "Personalized crop suggestions",
+  "planWeatherForecast": "7-day weather forecast",
+  "planClimateAlerts": "Climate risk alerts",
+  "planBasicProfit": "Basic profit estimation",
+  "planLimitedSimulation": "Limited climate simulations",
+  "planIncludesFree": "Everything in Free",
+  "planUnlimitedSimulation": "Unlimited climate simulations",
+  "planDetailedProfit": "Detailed cost and profit analysis",
+  "planUnlimitedLandPlanning": "Unlimited land-use planning",
+  "planAiAllowance": "{count} AI explanations/month",
+  "@planAiAllowance": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "planSoilCropHistory": "{months}-month soil and crop history",
+  "@planSoilCropHistory": {
+    "placeholders": {
+      "months": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "planReminders": "Personalized farming reminders",
+  "planIncludesPlus": "Everything in Plus",
+  "planSatelliteMonitoring": "Satellite-based crop monitoring",
+  "planMultiSeason": "Multi-season crop planning",
+  "planAdvancedClimate": "Advanced climate risk analysis",
+  "planFarmHistory": "{months}-month farm history",
+  "@planFarmHistory": {
+    "placeholders": {
+      "months": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "planFarmReports": "Downloadable farm reports",
+  "explainWhyCrop": "Why this crop?",
+  "explainNextSteps": "What should I do next?",
+  "explainCompareCrops": "Compare crops",
+  "explainPriorityAlert": "Priority alert for this field",
+  "explainNoAlerts": "The current forecast did not trigger a climate alert for this field.",
+  "explainCheckReading": "Confirm these sample values with a soil test before choosing a crop.",
+  "explainNextPlanting": "Check the planting window for {crop} ({window}) before you sow.",
+  "@explainNextPlanting": {
+    "placeholders": {
+      "crop": {
+        "type": "String"
+      },
+      "window": {
+        "type": "String"
+      }
+    }
+  },
+  "explainNoComparison": "Two eligible crops are needed for a comparison. Check Scenario test to see how changed conditions affect the ranking.",
+  "explainEqualScores": "The two crops have the same suitability score. Compare their planting windows and risks before choosing.",
+  "explainScoreLead": "{crop} scores {points} higher for the current conditions.",
+  "@explainScoreLead": {
+    "placeholders": {
+      "crop": {
+        "type": "String"
+      },
+      "points": {
+        "type": "String"
+      }
+    }
+  },
+  "explainScorePoints": "{count, plural, =1{1 point} other{{count} points}}",
+  "@explainScorePoints": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "explainStrengthLabel": "Why it fits",
+  "explainConcernLabel": "What to watch for",
+  "explainDemoForecast": "The forecast shown here uses sample data. Check a local forecast before acting.",
+  "explainDemoWeatherSoil": "This forecast and soil reading use sample data. Check your field and local forecast before acting.",
+  "fieldWeekTitle": "This week on my land",
+  "fieldWeekWatch": "What to watch",
+  "fieldWeekAction": "What to do",
+  "fieldWeekCrop": "Crop to consider",
+  "fieldWeekNoAlertAction": "Check the local forecast before sowing or harvesting.",
+  "fieldWeekReadingNeeded": "Add a soil reading to see which crops suit this field.",
+  "fieldWeekReadingLoading": "Loading the soil reading…",
+  "fieldWeekNoCrop": "There is no ranked crop for this field and season.",
+  "fieldWeekRiskyCrop": "{crop} ranks first but is still rated risky for this field.",
+  "@fieldWeekRiskyCrop": {
+    "placeholders": {
+      "crop": {
+        "type": "String"
+      }
+    }
+  },
+  "fieldWeekViewAdvice": "See crop advice",
+  "budgetAssistantTitle": "Best crop for my budget",
+  "budgetAssistantSubmit": "Compare crops",
+  "budgetAssistantReply": "Budget assistant",
+  "budgetAssistantPrompt": "What can I grow on {field} with {budget}?",
+  "@budgetAssistantPrompt": {
+    "placeholders": {
+      "field": {
+        "type": "String"
+      },
+      "budget": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetAssistantFound": "{count, plural, =1{One crop meets the current planting, soil, water and estimated cost filters.} other{{count} crops meet the current planting, soil, water and estimated cost filters.}}",
+  "@budgetAssistantFound": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "budgetAssistantNoMatch": "No crop matches these settings at its estimated cost. Try a smaller area or revisit your budget and water options.",
+  "budgetAssistantLowestCost": "Lowest estimated cost",
+  "budgetAssistantHighestProfit": "Highest estimated profit",
+  "budgetAssistantSmallestLoss": "Smallest estimated loss",
+  "budgetAssistantBoth": "Lowest cost and highest estimated profit",
+  "budgetAssistantBothLoss": "Lowest cost and smallest estimated loss",
+  "budgetAssistantOnly": "Only matching crop",
+  "budgetAssistantCostRisk": "The higher cost estimate ({cost}) is above your budget.",
+  "@budgetAssistantCostRisk": {
+    "placeholders": {
+      "cost": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetAssistantLossNote": "The estimated income does not cover the expected cost.",
+  "budgetAssistantSource": "Rule-based estimates using the planner’s sample data.",
+  "budgetAssistantEstimatedProfit": "Estimated profit",
+  "budgetAssistantEstimatedLoss": "Estimated loss"
 }

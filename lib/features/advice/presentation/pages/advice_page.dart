@@ -44,11 +44,10 @@ class AdvicePage extends ConsumerWidget {
       isScrollControlled: true,
       backgroundColor: AppColors.surface,
       builder: (_) => ExplanationSheet(
-        fieldName: field.name,
+        field: field,
         reading: reading,
         forecast: forecast,
         recommendations: recommendations,
-        languageCode: Localizations.localeOf(context).languageCode,
       ),
     );
   }
@@ -76,8 +75,7 @@ class AdvicePage extends ConsumerWidget {
           );
 
     final loading =
-        fieldsAsync.isLoading ||
-        (selectedField != null && soilAsync.isLoading);
+        fieldsAsync.isLoading || (selectedField != null && soilAsync.isLoading);
 
     if (loading) {
       return const Scaffold(
@@ -130,9 +128,8 @@ class AdvicePage extends ConsumerWidget {
             FieldPillSwitcher(
               fields: fields,
               selectedId: selectedField?.id,
-              onSelect: (fieldId) => ref
-                  .read(selectedFieldIdProvider.notifier)
-                  .select(fieldId),
+              onSelect: (fieldId) =>
+                  ref.read(selectedFieldIdProvider.notifier).select(fieldId),
             ),
             const SizedBox(height: 16),
             if (selectedField == null || reading == null)
@@ -146,9 +143,7 @@ class AdvicePage extends ConsumerWidget {
                   expand: false,
                   onPressed: selectedField == null
                       ? null
-                      : () => context.push(
-                          '/fields/${selectedField.id}/soil',
-                        ),
+                      : () => context.push('/fields/${selectedField.id}/soil'),
                 ),
               )
             else ...[
@@ -157,8 +152,17 @@ class AdvicePage extends ConsumerWidget {
               if (recommendations.isNotEmpty) ...[
                 _BestMatchCard(
                   recommendation: recommendations.first,
-                  onTap: () => context.push(
-                    '/advice/${recommendations.first.crop.id}',
+                  onTap: () =>
+                      context.push('/advice/${recommendations.first.crop.id}'),
+                ),
+                const SizedBox(height: 12),
+                _ExplainCta(
+                  onTap: () => _showExplanation(
+                    context,
+                    field: selectedField,
+                    reading: reading,
+                    forecast: forecast!,
+                    recommendations: recommendations,
                   ),
                 ),
                 const SizedBox(height: 20),
@@ -170,9 +174,8 @@ class AdvicePage extends ConsumerWidget {
                     child: RecommendationCard(
                       recommendation: recommendations[i],
                       rank: i + 1,
-                      onTap: () => context.push(
-                        '/advice/${recommendations[i].crop.id}',
-                      ),
+                      onTap: () =>
+                          context.push('/advice/${recommendations[i].crop.id}'),
                     ),
                   ),
                 const SizedBox(height: 4),
@@ -181,16 +184,6 @@ class AdvicePage extends ConsumerWidget {
                   message: l10n.uncertaintyBody,
                   tone: StatusTone.caution,
                   icon: Icons.info_outline_rounded,
-                ),
-                const SizedBox(height: 12),
-                _ExplainCta(
-                  onTap: () => _showExplanation(
-                    context,
-                    field: selectedField,
-                    reading: reading,
-                    forecast: forecast!,
-                    recommendations: recommendations,
-                  ),
                 ),
               ] else ...[
                 EmptyState(
@@ -230,10 +223,8 @@ class _AdviceHeader extends StatelessWidget {
             children: [
               Text(
                 l10n.adviceTitle,
-                style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                  fontSize: 21,
-                  letterSpacing: -0.3,
-                ),
+                style: Theme.of(context).textTheme.headlineSmall
+                    ?.copyWith(fontSize: 21, letterSpacing: -0.3),
               ),
               const SizedBox(height: 3),
               Text(
@@ -320,10 +311,7 @@ class _SoilStrip extends StatelessWidget {
                   padding: const EdgeInsets.only(left: 10),
                   child: _MiniSoilMetric(
                     label: l10n.moisture,
-                    value: AppFormatters.percent(
-                      context,
-                      reading.moisturePct,
-                    ),
+                    value: AppFormatters.percent(context, reading.moisturePct),
                     metric: SoilMetric.moisture,
                     reading: reading,
                   ),
@@ -537,10 +525,7 @@ class _BestMatchCard extends StatelessWidget {
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       Text(
-                        AppFormatters.number(
-                          context,
-                          recommendation.score,
-                        ),
+                        AppFormatters.number(context, recommendation.score),
                         style: const TextStyle(
                           fontSize: 20,
                           fontWeight: FontWeight.w700,
