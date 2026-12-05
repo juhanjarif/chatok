@@ -384,5 +384,14 @@
         "type": "int"
       }
     }
-  }
+  },
+  "dictate": "Dictate",
+  "voiceStarting": "Waiting for the microphone…",
+  "voiceListening": "Listening…",
+  "voiceFinishing": "Transcribing…",
+  "voiceUnavailable": "Voice input is unavailable. Check microphone permissions and speech support, or type the value.",
+  "voiceNoSpeech": "No speech was recognized. Try again or type the value.",
+  "voiceInvalidNumber": "Say one number for this field, or type the value.",
+  "voiceStop": "Stop listening",
+  "voiceUse": "Use text"
 }
