@@ -15,6 +15,7 @@ import '../../../weather/presentation/providers/weather_providers.dart';
 import '../../../weather/presentation/widgets/weather_hero_card.dart';
 import '../providers/fields_providers.dart';
 import '../widgets/field_card.dart';
+import '../widgets/field_week_card.dart';
 
 class FieldsPage extends ConsumerWidget {
   const FieldsPage({super.key});
@@ -183,6 +184,13 @@ class FieldsPage extends ConsumerWidget {
                 ],
               ),
               const SizedBox(height: 18),
+              if (activeField != null) ...[
+                FieldWeekCard(
+                  field: activeField,
+                  fields: fieldsAsync.value ?? const [],
+                ),
+                const SizedBox(height: 18),
+              ],
               if (forecast != null) ...[
                 FadeSlideIn(
                   child: WeatherHeroCard(

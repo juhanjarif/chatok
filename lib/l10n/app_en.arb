@@ -555,5 +555,22 @@
   "explainStrengthLabel": "Why it fits",
   "explainConcernLabel": "What to watch for",
   "explainDemoForecast": "The forecast shown here uses sample data. Check a local forecast before acting.",
-  "explainDemoWeatherSoil": "This forecast and soil reading use sample data. Check your field and local forecast before acting."
+  "explainDemoWeatherSoil": "This forecast and soil reading use sample data. Check your field and local forecast before acting.",
+  "fieldWeekTitle": "This week on my land",
+  "fieldWeekWatch": "What to watch",
+  "fieldWeekAction": "What to do",
+  "fieldWeekCrop": "Crop to consider",
+  "fieldWeekNoAlertAction": "Check the local forecast before sowing or harvesting.",
+  "fieldWeekReadingNeeded": "Add a soil reading to see which crops suit this field.",
+  "fieldWeekReadingLoading": "Loading the soil reading…",
+  "fieldWeekNoCrop": "There is no ranked crop for this field and season.",
+  "fieldWeekRiskyCrop": "{crop} ranks first but is still rated risky for this field.",
+  "@fieldWeekRiskyCrop": {
+    "placeholders": {
+      "crop": {
+        "type": "String"
+      }
+    }
+  },
+  "fieldWeekViewAdvice": "See crop advice"
 }

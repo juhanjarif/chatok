@@ -252,7 +252,7 @@ void main() {
       ('/onboarding', bn.onboardingTitle1),
       ('/sign-in', bn.signIn),
       ('/sign-up', bn.createAccount),
-      ('/fields', bn.myFields),
+      ('/fields', bn.fieldWeekTitle),
       ('/fields/field-north', bn.fieldDetails),
       ('/fields/new', bn.addField),
       ('/fields/field-north/edit', bn.editField),
@@ -277,7 +277,19 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text(bn.demoNorthPaddy), findsWidgets);
     expect(find.text('North paddy'), findsNothing);
-    final context = tester.element(find.text(bn.myFields).first);
+    final fieldList = find.text(bn.myFields);
+    await tester.scrollUntilVisible(
+      fieldList,
+      320,
+      scrollable: find
+          .byWidgetPredicate(
+            (widget) =>
+                widget is Scrollable &&
+                widget.axisDirection == AxisDirection.down,
+          )
+          .first,
+    );
+    final context = tester.element(fieldList.first);
     expect(AppFormatters.number(context, 6.5, digits: 1), '৬.৫');
     expect(AppFormatters.money(context, 500), contains('৫০০'));
     expect(
