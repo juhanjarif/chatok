@@ -22,8 +22,14 @@ class FieldsPage extends ConsumerWidget {
   String _initials(String name) {
     final trimmed = name.trim();
     if (trimmed.isEmpty) return 'C';
-    final parts = trimmed.split(RegExp(r'\s+')).where((part) => part.isNotEmpty);
-    return parts.take(2).map((part) => part.substring(0, 1)).join().toUpperCase();
+    final parts = trimmed
+        .split(RegExp(r'\s+'))
+        .where((part) => part.isNotEmpty);
+    return parts
+        .take(2)
+        .map((part) => part.substring(0, 1))
+        .join()
+        .toUpperCase();
   }
 
   void _addField(BuildContext context) {
@@ -84,8 +90,8 @@ class FieldsPage extends ConsumerWidget {
       error: (error, stackTrace) => [
         EmptyState(
           icon: Icons.cloud_off_outlined,
-          title: l10n.offlineData,
-          message: error.toString(),
+          title: l10n.myFields,
+          message: l10n.fieldsLoadError,
           action: AppButton(
             label: l10n.retry,
             icon: Icons.refresh_rounded,
@@ -120,10 +126,7 @@ class FieldsPage extends ConsumerWidget {
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: Theme.of(context).textTheme.headlineSmall
-                              ?.copyWith(
-                                fontSize: 21,
-                                letterSpacing: -0.3,
-                              ),
+                              ?.copyWith(fontSize: 21, letterSpacing: -0.3),
                         ),
                         const SizedBox(height: 3),
                         Text(

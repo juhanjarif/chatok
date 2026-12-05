@@ -105,7 +105,7 @@ void main() {
     (tester) async {
       await tester.pumpWidget(_app(const SoilTestPage(fieldId: 'field-north')));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Enter values manually'));
+      await tester.tap(find.text('Enter values yourself'));
       await tester.pumpAndSettle();
 
       final ph = find.byType(DictationButton).first;

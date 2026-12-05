@@ -69,9 +69,7 @@ class SuitabilityEngine {
     var score = 92;
 
     void praise(BilingualText message) {
-      factors.add(
-        ScoreFactor(message: message, impact: FactorImpact.positive),
-      );
+      factors.add(ScoreFactor(message: message, impact: FactorImpact.positive));
     }
 
     void penalize(int penalty, BilingualText message) {
@@ -90,7 +88,7 @@ class SuitabilityEngine {
       praise(
         _text(
           'pH ${_f1(ph)} is within the crop\'s '
-          '${_f1(requirements.phMin)}–${_f1(requirements.phMax)} range.',
+              '${_f1(requirements.phMin)}–${_f1(requirements.phMax)} range.',
           'pH ${_f1(ph)} ফসলের ${_f1(requirements.phMin)}–${_f1(requirements.phMax)} পরিসরের মধ্যে।',
         ),
       );
@@ -120,9 +118,9 @@ class SuitabilityEngine {
       praise(
         _text(
           'Salinity ${_f1(ec)} dS/m is within the crop\'s '
-          '${_f1(requirements.ecMax)} dS/m tolerance.',
+              '${_f1(requirements.ecMax)} dS/m tolerance.',
           'লবণাক্ততা ${_f1(ec)} dS/m ফসলের '
-          '${_f1(requirements.ecMax)} dS/m সহনসীমার মধ্যে।',
+              '${_f1(requirements.ecMax)} dS/m সহনসীমার মধ্যে।',
         ),
       );
     } else {
@@ -132,9 +130,9 @@ class SuitabilityEngine {
         penalty,
         _text(
           'Salinity ${_f1(ec)} dS/m is far above the crop\'s '
-          '${_f1(requirements.ecMax)} dS/m tolerance.',
+              '${_f1(requirements.ecMax)} dS/m tolerance.',
           'লবণাক্ততা ${_f1(ec)} dS/m ফসলের '
-          '${_f1(requirements.ecMax)} dS/m সহনসীমার অনেক বেশি।',
+              '${_f1(requirements.ecMax)} dS/m সহনসীমার অনেক বেশি।',
         ),
       );
     }
@@ -148,9 +146,9 @@ class SuitabilityEngine {
         penalty,
         _text(
           'Soil moisture ${_f0(moisture)}% is drier than this crop prefers '
-          '(${_f0(requirements.moistureMin)}–${_f0(requirements.moistureMax)}%).',
+              '(${_f0(requirements.moistureMin)}–${_f0(requirements.moistureMax)}%).',
           'মাটির আর্দ্রতা ${_f0(moisture)}%, এই ফসলের পছন্দের '
-          '${_f0(requirements.moistureMin)}–${_f0(requirements.moistureMax)}%-এর চেয়ে শুষ্ক।',
+              '${_f0(requirements.moistureMin)}–${_f0(requirements.moistureMax)}%-এর চেয়ে শুষ্ক।',
         ),
       );
     } else if (moisture > requirements.moistureMax) {
@@ -161,9 +159,9 @@ class SuitabilityEngine {
         penalty,
         _text(
           'Soil moisture ${_f0(moisture)}% is wetter than this crop prefers '
-          '(${_f0(requirements.moistureMin)}–${_f0(requirements.moistureMax)}%).',
+              '(${_f0(requirements.moistureMin)}–${_f0(requirements.moistureMax)}%).',
           'মাটির আর্দ্রতা ${_f0(moisture)}%, এই ফসলের পছন্দের '
-          '${_f0(requirements.moistureMin)}–${_f0(requirements.moistureMax)}%-এর চেয়ে ভেজা।',
+              '${_f0(requirements.moistureMin)}–${_f0(requirements.moistureMax)}%-এর চেয়ে ভেজা।',
         ),
       );
     } else {
@@ -177,9 +175,7 @@ class SuitabilityEngine {
 
     final averageMax = forecast.days.isEmpty
         ? forecast.temperatureC
-        : forecast.days
-                  .map((day) => day.maxC)
-                  .reduce((a, b) => a + b) /
+        : forecast.days.map((day) => day.maxC).reduce((a, b) => a + b) /
               forecast.days.length;
     final temperature = averageMax + overrides.temperatureDeltaC;
     if (temperature < requirements.temperatureMin) {
@@ -190,9 +186,9 @@ class SuitabilityEngine {
         penalty,
         _text(
           'The forecast average of ${_f0(temperature)}°C is cooler than the '
-          'crop\'s ${_f0(requirements.temperatureMin)}°C minimum.',
-          'পূর্বাভাসের গড় ${_f0(temperature)}°সে ফসলের সর্বনিম্ন '
-          '${_f0(requirements.temperatureMin)}°সে-এর চেয়ে ঠান্ডা।',
+              'crop\'s ${_f0(requirements.temperatureMin)}°C minimum.',
+          'পূর্বাভাসের গড় ${_f0(temperature)}°C ফসলের সর্বনিম্ন '
+              '${_f0(requirements.temperatureMin)}°C-এর চেয়ে ঠান্ডা।',
         ),
       );
     } else if (temperature > requirements.temperatureMax) {
@@ -203,16 +199,16 @@ class SuitabilityEngine {
         penalty,
         _text(
           'The forecast average of ${_f0(temperature)}°C is warmer than the '
-          'crop\'s ${_f0(requirements.temperatureMax)}°C limit.',
-          'পূর্বাভাসের গড় ${_f0(temperature)}°সে ফসলের সর্বোচ্চ '
-          '${_f0(requirements.temperatureMax)}°সে-এর চেয়ে উষ্ণ।',
+              'crop\'s ${_f0(requirements.temperatureMax)}°C limit.',
+          'পূর্বাভাসের গড় ${_f0(temperature)}°C ফসলের সর্বোচ্চ '
+              '${_f0(requirements.temperatureMax)}°C-এর চেয়ে উষ্ণ।',
         ),
       );
     } else {
       praise(
         _text(
           'The ${_f0(temperature)}°C forecast average suits this crop.',
-          'পূর্বাভাসের গড় ${_f0(temperature)}°সে এই ফসলের জন্য উপযোগী।',
+          'পূর্বাভাসের গড় ${_f0(temperature)}°C এই ফসলের জন্য উপযোগী।',
         ),
       );
     }
@@ -232,9 +228,9 @@ class SuitabilityEngine {
           penalty,
           _text(
             'Only ${_f0(totalRain)} mm of rain is forecast; this crop prefers '
-            'at least ${_f0(requirements.rainfallMin)} mm over 7 days.',
-            'মাত্র ${_f0(totalRain)} মিমি বৃষ্টির পূর্বাভাস; এই ফসল ৭ দিনে '
-            'অন্তত ${_f0(requirements.rainfallMin)} মিমি পছন্দ করে।',
+                'at least ${_f0(requirements.rainfallMin)} mm over 7 days.',
+            'মাত্র ${_f0(totalRain)} mm বৃষ্টির পূর্বাভাস; এই ফসল ৭ দিনে '
+                'অন্তত ${_f0(requirements.rainfallMin)} mm পছন্দ করে।',
           ),
         );
       } else {
@@ -257,11 +253,11 @@ class SuitabilityEngine {
           penalty,
           _text(
             '${_f0(totalRain)} mm of rain is above the crop\'s '
-            '${_f0(requirements.rainfallMax)} mm upper range and raises '
-            'waterlogging risk.',
-            '${_f0(totalRain)} মিমি বৃষ্টি ফসলের সর্বোচ্চ '
-            '${_f0(requirements.rainfallMax)} মিমি সীমার উপরে এবং '
-            'জলাবদ্ধতার ঝুঁকি বাড়ায়।',
+                '${_f0(requirements.rainfallMax)} mm upper range and raises '
+                'waterlogging risk.',
+            '${_f0(totalRain)} mm বৃষ্টি ফসলের সর্বোচ্চ '
+                '${_f0(requirements.rainfallMax)} mm সীমার উপরে এবং '
+                'জলাবদ্ধতার ঝুঁকি বাড়ায়।',
           ),
         );
       } else {
@@ -276,9 +272,9 @@ class SuitabilityEngine {
       praise(
         _text(
           '7-day rainfall of ${_f0(totalRain)} mm fits the crop\'s '
-          '${_f0(requirements.rainfallMin)}–${_f0(requirements.rainfallMax)} mm range.',
-          '৭ দিনের বৃষ্টি ${_f0(totalRain)} মিমি ফসলের '
-          '${_f0(requirements.rainfallMin)}–${_f0(requirements.rainfallMax)} মিমি পরিসরের মধ্যে।',
+              '${_f0(requirements.rainfallMin)}–${_f0(requirements.rainfallMax)} mm range.',
+          '৭ দিনের বৃষ্টি ${_f0(totalRain)} mm ফসলের '
+              '${_f0(requirements.rainfallMin)}–${_f0(requirements.rainfallMax)} mm পরিসরের মধ্যে।',
         ),
       );
     }

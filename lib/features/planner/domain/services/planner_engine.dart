@@ -41,14 +41,13 @@ class PlannerEngine {
         PlannerOption(
           crop: crop,
           fitScore: recommendation.score,
-          costLow:
-              (crop.economics.costPerDecimal.low * input.areaDecimals).round(),
+          costLow: (crop.economics.costPerDecimal.low * input.areaDecimals)
+              .round(),
           costLikely: costLikely,
-          costHigh:
-              (crop.economics.costPerDecimal.high * input.areaDecimals).round(),
-          incomeLow:
-              (crop.economics.incomePerDecimal.low * input.areaDecimals)
-                  .round(),
+          costHigh: (crop.economics.costPerDecimal.high * input.areaDecimals)
+              .round(),
+          incomeLow: (crop.economics.incomePerDecimal.low * input.areaDecimals)
+              .round(),
           incomeLikely:
               (crop.economics.incomePerDecimal.likely * input.areaDecimals)
                   .round(),
@@ -110,8 +109,8 @@ class PlannerEngine {
     }
     if (totalRain < 10 && crop.requirements.droughtSensitivity > 0.5) {
       return const BilingualText(
-        'A dry spell may hurt establishment.',
-        'খরা চারা প্রতিষ্ঠায় ক্ষতি করতে পারে।',
+        'Dry weather may make it harder for seedlings to grow.',
+        'শুষ্ক আবহাওয়ায় চারা বেড়ে উঠতে সমস্যা হতে পারে।',
       );
     }
     if (water == WaterSource.none && crop.requirements.moistureMin > 20) {

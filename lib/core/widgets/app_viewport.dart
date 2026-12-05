@@ -7,9 +7,10 @@ import '../theme/app_colors.dart';
 /// Keeps the mobile layout intact when the prototype is opened on a laptop
 /// browser: the app runs inside a phone-sized frame on wide screens.
 class AppViewport extends StatelessWidget {
-  const AppViewport({super.key, required this.child});
+  const AppViewport({super.key, required this.child, this.frameWidth = 460});
 
   final Widget child;
+  final double frameWidth;
 
   @override
   Widget build(BuildContext context) {
@@ -44,7 +45,7 @@ class AppViewport extends StatelessWidget {
               ),
               Center(
                 child: Container(
-                  width: 460,
+                  width: math.min(frameWidth, constraints.maxWidth - 48),
                   height: height,
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(30),
@@ -84,9 +85,7 @@ class _Glow extends StatelessWidget {
       height: size,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        gradient: RadialGradient(
-          colors: [color, color.withValues(alpha: 0)],
-        ),
+        gradient: RadialGradient(colors: [color, color.withValues(alpha: 0)]),
       ),
     );
   }

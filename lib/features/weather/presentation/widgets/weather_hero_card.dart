@@ -2,6 +2,8 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
+import '../../../fields/presentation/utils/demo_field_labels.dart';
+
 import '../../../../core/l10n/l10n_extension.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
@@ -10,11 +12,7 @@ import '../../domain/entities/weather_forecast.dart';
 import '../weather_labels.dart';
 
 class WeatherHeroCard extends StatelessWidget {
-  const WeatherHeroCard({
-    super.key,
-    required this.forecast,
-    this.onAlertsTap,
-  });
+  const WeatherHeroCard({super.key, required this.forecast, this.onAlertsTap});
 
   final WeatherForecast forecast;
   final VoidCallback? onAlertsTap;
@@ -26,28 +24,15 @@ class WeatherHeroCard extends StatelessWidget {
       0,
       (value, day) => math.max(value, day.rainfallMm),
     );
-    final dryWeek = forecast.days.fold<double>(
-      0,
-      (value, day) => value + day.rainfallMm,
-    ) < 6;
+    final dryWeek =
+        forecast.days.fold<double>(0, (value, day) => value + day.rainfallMm) <
+        6;
 
     final (bannerIcon, bannerText, bannerColor) = maxRain >= 20
-        ? (
-            Icons.umbrella_outlined,
-            l10n.heavyRainRisk,
-            AppColors.sunSoft,
-          )
+        ? (Icons.umbrella_outlined, l10n.heavyRainRisk, AppColors.sunSoft)
         : dryWeek
-        ? (
-            Icons.wb_sunny_outlined,
-            l10n.drySpellRisk,
-            AppColors.sunSoft,
-          )
-        : (
-            Icons.water_drop_outlined,
-            l10n.rainChance,
-            AppColors.waterSoft,
-          );
+        ? (Icons.wb_sunny_outlined, l10n.drySpellRisk, AppColors.sunSoft)
+        : (Icons.water_drop_outlined, l10n.rainChance, AppColors.waterSoft);
 
     return Container(
       decoration: BoxDecoration(
@@ -89,7 +74,7 @@ class WeatherHeroCard extends StatelessWidget {
                     const SizedBox(width: 4),
                     Expanded(
                       child: Text(
-                        forecast.locationLabel,
+                        displayFieldLocation(context, forecast.locationLabel),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
@@ -139,10 +124,7 @@ class WeatherHeroCard extends StatelessWidget {
                           ),
                           const SizedBox(width: 5),
                           Text(
-                            weatherConditionLabel(
-                              context,
-                              forecast.condition,
-                            ),
+                            weatherConditionLabel(context, forecast.condition),
                             style: const TextStyle(
                               fontSize: 12.5,
                               fontWeight: FontWeight.w600,
@@ -208,11 +190,7 @@ class WeatherHeroCard extends StatelessWidget {
                     ),
                     child: Row(
                       children: [
-                        Icon(
-                          bannerIcon,
-                          size: 15,
-                          color: bannerColor,
-                        ),
+                        Icon(bannerIcon, size: 15, color: bannerColor),
                         const SizedBox(width: 7),
                         Expanded(
                           child: Text(
@@ -240,10 +218,7 @@ class WeatherHeroCard extends StatelessWidget {
                   children: [
                     for (var i = 0; i < forecast.days.length.clamp(0, 5); i++)
                       Expanded(
-                        child: _MiniDay(
-                          day: forecast.days[i],
-                          index: i,
-                        ),
+                        child: _MiniDay(day: forecast.days[i], index: i),
                       ),
                   ],
                 ),

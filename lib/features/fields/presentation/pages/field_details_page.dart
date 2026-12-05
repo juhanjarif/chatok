@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../utils/demo_field_labels.dart';
+
 import '../../../../core/l10n/l10n_extension.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
@@ -51,9 +53,7 @@ class FieldDetailsPage extends ConsumerWidget {
               child: Text(l10n.cancel),
             ),
             FilledButton(
-              style: FilledButton.styleFrom(
-                backgroundColor: AppColors.danger,
-              ),
+              style: FilledButton.styleFrom(backgroundColor: AppColors.danger),
               onPressed: () => Navigator.of(dialogContext).pop(true),
               child: Text(l10n.delete),
             ),
@@ -139,16 +139,14 @@ class FieldDetailsPage extends ConsumerWidget {
                   Expanded(
                     child: Text(
                       l10n.fieldDetails,
-                      style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                        fontWeight: FontWeight.w700,
-                      ),
+                      style: Theme.of(context).textTheme.titleLarge
+                          ?.copyWith(fontWeight: FontWeight.w700),
                     ),
                   ),
                   RoundIconButton(
                     icon: Icons.edit_outlined,
                     tooltip: l10n.editField,
-                    onPressed: () =>
-                        context.push('/fields/${field.id}/edit'),
+                    onPressed: () => context.push('/fields/${field.id}/edit'),
                   ),
                 ],
               ),
@@ -160,7 +158,7 @@ class FieldDetailsPage extends ConsumerWidget {
                   _MapBanner(field: field),
                   const SizedBox(height: 16),
                   Text(
-                    field.name,
+                    field.displayName(context),
                     style: Theme.of(context).textTheme.headlineMedium,
                   ),
                   const SizedBox(height: 4),
@@ -174,7 +172,7 @@ class FieldDetailsPage extends ConsumerWidget {
                       const SizedBox(width: 4),
                       Expanded(
                         child: Text(
-                          '${field.locationLabel} · ${AppFormatters.areaPrimary(context, field.areaHectares)}',
+                          '${displayFieldLocation(context, field.locationLabel)} · ${AppFormatters.areaPrimary(context, field.areaHectares)}',
                           style: Theme.of(context).textTheme.bodySmall,
                         ),
                       ),
@@ -301,10 +299,7 @@ class _SummaryCard extends StatelessWidget {
                 child: _SummaryItem(
                   icon: Icons.square_foot_rounded,
                   label: l10n.area,
-                  value: AppFormatters.areaPrimary(
-                    context,
-                    field.areaHectares,
-                  ),
+                  value: AppFormatters.areaPrimary(context, field.areaHectares),
                 ),
               ),
               Container(width: 1, height: 42, color: AppColors.lineSoft),
@@ -424,10 +419,7 @@ class _SoilCard extends ConsumerWidget {
               onPressed: () => context.push('/fields/${field.id}/soil'),
               style: TextButton.styleFrom(
                 foregroundColor: AppColors.canopy,
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 6,
-                  vertical: 6,
-                ),
+                padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 6),
                 textStyle: const TextStyle(
                   fontFamily: 'HindSiliguri',
                   fontSize: 11.5,
@@ -473,9 +465,8 @@ class _SoilCard extends ConsumerWidget {
                   l10n.soilTestSubtitle,
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
-                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                    fontSize: 10.5,
-                  ),
+                  style: Theme.of(context).textTheme.bodySmall
+                      ?.copyWith(fontSize: 10.5),
                 ),
               ],
             ),

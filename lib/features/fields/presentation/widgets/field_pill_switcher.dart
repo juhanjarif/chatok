@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../utils/demo_field_labels.dart';
+
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../domain/entities/field.dart';
@@ -56,7 +58,7 @@ class FieldPillSwitcher extends StatelessWidget {
                       ),
                       const SizedBox(width: 5),
                       Text(
-                        field.name,
+                        field.displayName(context),
                         style: TextStyle(
                           fontSize: 11.5,
                           fontWeight: FontWeight.w600,

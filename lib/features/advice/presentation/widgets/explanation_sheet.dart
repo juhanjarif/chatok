@@ -3,9 +3,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/l10n/l10n_extension.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../../core/utils/formatters.dart';
 import '../../../../core/widgets/info_banner.dart';
 import '../../../../core/widgets/round_icon_button.dart';
 import '../../../../core/widgets/status_chip.dart';
+import '../../../fields/domain/entities/field.dart';
+import '../../../fields/presentation/utils/demo_field_labels.dart';
 import '../../../soil/domain/entities/soil_reading.dart';
 import '../../../weather/domain/entities/weather_forecast.dart';
 import '../../domain/entities/crop_recommendation.dart';
@@ -14,37 +17,39 @@ import '../providers/advice_providers.dart';
 class ExplanationSheet extends ConsumerStatefulWidget {
   const ExplanationSheet({
     super.key,
-    required this.fieldName,
+    required this.field,
     required this.reading,
     required this.forecast,
     required this.recommendations,
-    required this.languageCode,
   });
 
-  final String fieldName;
+  final Field field;
   final SoilReading reading;
   final WeatherForecast forecast;
   final List<CropRecommendation> recommendations;
-  final String languageCode;
 
   @override
   ConsumerState<ExplanationSheet> createState() => _ExplanationSheetState();
 }
 
 class _ExplanationSheetState extends ConsumerState<ExplanationSheet> {
-  late final Future<String> _explanation;
+  late Future<String> _explanation;
+  String? _languageCode;
 
   @override
-  void initState() {
-    super.initState();
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final languageCode = Localizations.localeOf(context).languageCode;
+    if (_languageCode == languageCode) return;
+    _languageCode = languageCode;
     _explanation = ref
         .read(explanationServiceProvider)
         .explain(
-          fieldName: widget.fieldName,
+          fieldName: widget.field.displayName(context),
           reading: widget.reading,
           forecast: widget.forecast,
           recommendations: widget.recommendations,
-          languageCode: widget.languageCode,
+          languageCode: languageCode,
         );
   }
 
@@ -55,7 +60,8 @@ class _ExplanationSheetState extends ConsumerState<ExplanationSheet> {
       buff.write('\n\n');
       buff.write(
         '${recommendation.crop.name.localized(context)} — '
-        '${recommendation.score}/100. ',
+        '${AppFormatters.number(context, recommendation.score)}/'
+        '${AppFormatters.number(context, 100)}. ',
       );
       buff.write(
         recommendation.factors

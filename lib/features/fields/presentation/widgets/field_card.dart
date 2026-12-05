@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../utils/demo_field_labels.dart';
+
 import '../../../../core/l10n/l10n_extension.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/utils/formatters.dart';
@@ -14,11 +16,7 @@ import '../utils/field_labels.dart';
 import 'field_map_canvas.dart';
 
 class FieldCard extends ConsumerWidget {
-  const FieldCard({
-    super.key,
-    required this.field,
-    required this.onTap,
-  });
+  const FieldCard({super.key, required this.field, required this.onTap});
 
   final Field field;
   final VoidCallback onTap;
@@ -27,9 +25,7 @@ class FieldCard extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final reading = ref.watch(latestSoilReadingProvider(field.id));
-    final overall = reading == null
-        ? null
-        : SoilInterpreter.overall(reading);
+    final overall = reading == null ? null : SoilInterpreter.overall(reading);
     return AppCard(
       padding: const EdgeInsets.all(10),
       onTap: onTap,
@@ -63,12 +59,11 @@ class FieldCard extends ConsumerWidget {
                   children: [
                     Expanded(
                       child: Text(
-                        field.name,
+                        field.displayName(context),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                          fontWeight: FontWeight.w700,
-                        ),
+                        style: Theme.of(context).textTheme.titleMedium
+                            ?.copyWith(fontWeight: FontWeight.w700),
                       ),
                     ),
                     const Icon(
@@ -89,7 +84,7 @@ class FieldCard extends ConsumerWidget {
                     const SizedBox(width: 3),
                     Expanded(
                       child: Text(
-                        '${field.locationLabel} · ${AppFormatters.areaPrimary(context, field.areaHectares)}',
+                        '${displayFieldLocation(context, field.locationLabel)} · ${AppFormatters.areaPrimary(context, field.areaHectares)}',
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: const TextStyle(
