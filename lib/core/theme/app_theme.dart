@@ -86,7 +86,8 @@ abstract final class AppTheme {
     return base.copyWith(
       scaffoldBackgroundColor: AppColors.mist,
       canvasColor: AppColors.mist,
-      splashFactory: InkSparkle.splashFactory,
+      // InkRipple can draw immediately when a web session is offline.
+      splashFactory: InkRipple.splashFactory,
       appBarTheme: AppBarTheme(
         backgroundColor: Colors.transparent,
         surfaceTintColor: Colors.transparent,
