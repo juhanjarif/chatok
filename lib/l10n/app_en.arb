@@ -572,5 +572,47 @@
       }
     }
   },
-  "fieldWeekViewAdvice": "See crop advice"
+  "fieldWeekViewAdvice": "See crop advice",
+  "budgetAssistantTitle": "Best crop for my budget",
+  "budgetAssistantSubmit": "Compare crops",
+  "budgetAssistantReply": "Budget assistant",
+  "budgetAssistantPrompt": "What can I grow on {field} with {budget}?",
+  "@budgetAssistantPrompt": {
+    "placeholders": {
+      "field": {
+        "type": "String"
+      },
+      "budget": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetAssistantFound": "{count, plural, =1{One crop meets the current planting, soil, water and estimated cost filters.} other{{count} crops meet the current planting, soil, water and estimated cost filters.}}",
+  "@budgetAssistantFound": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "budgetAssistantNoMatch": "No crop matches these settings at its estimated cost. Try a smaller area or revisit your budget and water options.",
+  "budgetAssistantLowestCost": "Lowest estimated cost",
+  "budgetAssistantHighestProfit": "Highest estimated profit",
+  "budgetAssistantSmallestLoss": "Smallest estimated loss",
+  "budgetAssistantBoth": "Lowest cost and highest estimated profit",
+  "budgetAssistantBothLoss": "Lowest cost and smallest estimated loss",
+  "budgetAssistantOnly": "Only matching crop",
+  "budgetAssistantCostRisk": "The higher cost estimate ({cost}) is above your budget.",
+  "@budgetAssistantCostRisk": {
+    "placeholders": {
+      "cost": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetAssistantLossNote": "The estimated income does not cover the expected cost.",
+  "budgetAssistantSource": "Rule-based estimates using the planner’s sample data.",
+  "budgetAssistantEstimatedProfit": "Estimated profit",
+  "budgetAssistantEstimatedLoss": "Estimated loss"
 }

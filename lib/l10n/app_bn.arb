@@ -396,5 +396,22 @@
   "fieldWeekReadingLoading": "মাটির পরিমাপ লোড হচ্ছে…",
   "fieldWeekNoCrop": "এই জমি ও মৌসুমের জন্য কোনো ফসলের ক্রম পাওয়া যায়নি।",
   "fieldWeekRiskyCrop": "{crop} ক্রমে প্রথম হলেও এই জমির জন্য ঝুঁকিপূর্ণ।",
-  "fieldWeekViewAdvice": "ফসলের পরামর্শ দেখুন"
+  "fieldWeekViewAdvice": "ফসলের পরামর্শ দেখুন",
+  "budgetAssistantTitle": "আমার বাজেটে কোন ফসল ভালো?",
+  "budgetAssistantSubmit": "ফসল তুলনা করুন",
+  "budgetAssistantReply": "বাজেট সহায়ক",
+  "budgetAssistantPrompt": "{budget} বাজেটে {field} জমিতে কী চাষ করতে পারি?",
+  "budgetAssistantFound": "বপনের সময়, মাটি, পানি ও আনুমানিক খরচের শর্তের সঙ্গে {count}টি ফসল মেলে।",
+  "budgetAssistantNoMatch": "এই শর্ত ও আনুমানিক খরচে কোনো ফসল মেলেনি। জমির পরিমাণ কমিয়ে দেখুন অথবা বাজেট ও পানির সুবিধা আবার বিবেচনা করুন।",
+  "budgetAssistantLowestCost": "সবচেয়ে কম আনুমানিক খরচ",
+  "budgetAssistantHighestProfit": "সবচেয়ে বেশি আনুমানিক লাভ",
+  "budgetAssistantSmallestLoss": "সবচেয়ে কম আনুমানিক ক্ষতি",
+  "budgetAssistantBoth": "সবচেয়ে কম খরচে সবচেয়ে বেশি আনুমানিক লাভ",
+  "budgetAssistantBothLoss": "সবচেয়ে কম খরচ ও কম আনুমানিক ক্ষতি",
+  "budgetAssistantOnly": "শর্তের সঙ্গে মিলেছে শুধু এই ফসল",
+  "budgetAssistantCostRisk": "খরচের বেশি দিকের হিসাব ({cost}) আপনার বাজেট ছাড়িয়ে যেতে পারে।",
+  "budgetAssistantLossNote": "আনুমানিক আয় দিয়ে সম্ভাব্য খরচ উঠবে না।",
+  "budgetAssistantSource": "পরিকল্পনার নমুনা তথ্য দিয়ে নিয়মভিত্তিক আনুমানিক হিসাব।",
+  "budgetAssistantEstimatedProfit": "আনুমানিক লাভ",
+  "budgetAssistantEstimatedLoss": "আনুমানিক ক্ষতি"
 }
